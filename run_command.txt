@@ -1,0 +1,34 @@
+# DevPath Project Run Commands
+
+## Backend
+1. Ensure MongoDB is running at mongodb://localhost:27017/devpath
+2. Navigate to the backend directory:
+   cd backend
+3. Install dependencies:
+   npm install
+4. Run the backend server:
+   npm run dev
+   (Note: If you encounter EPERM errors with --watch, run: node server.js)
+
+## AI Intelligence Microservice
+1. Navigate to the AI directory:
+   cd backend/ai
+2. Ensure the virtual environment is ready:
+   (The project includes a pre-configured venv)
+3. Run the AI service:
+   .\venv\Scripts\python.exe main.py
+   (Note: The service runs on port 8000 and requires CUDA for optimal performance)
+
+## Frontend
+1. Navigate to the frontend directory:
+   cd frontend
+2. Install dependencies:
+   npm install
+3. Run the development server:
+   npm run dev
+
+## Android (Optional)
+1. Navigate to the android directory:
+   cd android
+2. Build the project:
+   ./gradlew assembleDebug

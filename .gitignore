@@ -1,0 +1,8 @@
+node_modules/
+*.zip
+.env
+venv/
+backend/ai/venv/
+backend/ai/models/
+backend/node_modules/
+*.hprof

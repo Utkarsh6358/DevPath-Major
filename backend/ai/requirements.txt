@@ -1,0 +1,12 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+pydantic-settings==2.2.1
+pdfplumber==0.11.0
+transformers==4.39.3
+torch==2.2.2
+accelerate==0.28.0
+bitsandbytes==0.43.0
+sentence-transformers==2.6.1
+chromadb==0.4.24
+peft==0.10.0
+python-multipart==0.0.9
