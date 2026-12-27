@@ -31,7 +31,12 @@ export class CodeParser {
     const genericMatch = content.match(/<pre>([\s\S]*?)<\/pre>/i) || content.match(/<code>([\s\S]*?)<\/code>/i);
     if (genericMatch) return genericMatch[1].trim();
 
-    return '';
+    // If content is already raw code (contains class, public, or brackets)
+    if (content && (content.includes('class ') || content.includes('public ') || content.includes('{') || content.includes(';'))) {
+      return content.trim();
+    }
+
+    return content.trim();
   }
 
   /**
@@ -83,7 +88,8 @@ export class CodeParser {
    *   30+ lines   → 4 lines per block
    */
   static parseToGroupedBlocks(rawCode: string): CodeBlock[] {
-    const lines = rawCode.split('\n');
+    const cleaned = this.extractJava(rawCode || '').replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n');
+    const lines = cleaned.split('\n');
     
     // Filter non-empty lines but preserve original indices for indentation
     const nonEmptyLines: { line: string; originalIndex: number }[] = [];

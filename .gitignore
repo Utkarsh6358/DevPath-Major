@@ -6,3 +6,10 @@ backend/ai/venv/
 backend/ai/models/
 backend/node_modules/
 *.hprof
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

@@ -1,0 +1,1528 @@
+{
+  "title": "100 Important Logical Reasoning MCQs",
+  "description": "Placement-focused logical reasoning question bank for general aptitude tests.",
+  "total_questions": 100,
+  "question_type": "multiple_choice",
+  "option_format": "A-D",
+  "difficulty_distribution": {
+    "Easy": 42,
+    "Medium": 41,
+    "Hard": 17
+  },
+  "topics": [
+    "Alphabet Series",
+    "Alphanumeric Series",
+    "Analogy",
+    "Blood Relations",
+    "Classification",
+    "Coding-Decoding",
+    "Direction Sense",
+    "Number Series",
+    "Ranking & Ordering",
+    "Seating Arrangement",
+    "Syllogism"
+  ],
+  "instructions": "Select one correct option for each question. Each question has exactly one correct answer.",
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Number Series",
+      "difficulty": "Easy",
+      "question": "Next: 2, 4, 8, 16, ?.",
+      "options": [
+        "24",
+        "30",
+        "32",
+        "36"
+      ],
+      "correctAnswer": "32",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 2,
+      "topic": "Number Series",
+      "difficulty": "Easy",
+      "question": "Next: 3, 6, 12, 24, ?.",
+      "options": [
+        "36",
+        "42",
+        "48",
+        "54"
+      ],
+      "correctAnswer": "48",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 3,
+      "topic": "Number Series",
+      "difficulty": "Easy",
+      "question": "Next: 5, 10, 17, 26, 37, ?.",
+      "options": [
+        "48",
+        "50",
+        "52",
+        "54"
+      ],
+      "correctAnswer": "50",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 4,
+      "topic": "Number Series",
+      "difficulty": "Medium",
+      "question": "Next: 1, 4, 9, 16, 25, ?.",
+      "options": [
+        "30",
+        "36",
+        "40",
+        "49"
+      ],
+      "correctAnswer": "36",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 5,
+      "topic": "Number Series",
+      "difficulty": "Medium",
+      "question": "Next: 2, 6, 12, 20, 30, ?.",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "48"
+      ],
+      "correctAnswer": "42",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 6,
+      "topic": "Number Series",
+      "difficulty": "Easy",
+      "question": "Next: 81, 27, 9, 3, ?.",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "6"
+      ],
+      "correctAnswer": "1",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 7,
+      "topic": "Number Series",
+      "difficulty": "Medium",
+      "question": "Missing: 4, 9, 19, 39, 79, ?.",
+      "options": [
+        "119",
+        "149",
+        "159",
+        "169"
+      ],
+      "correctAnswer": "159",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 8,
+      "topic": "Number Series",
+      "difficulty": "Hard",
+      "question": "Next: 2, 3, 5, 9, 17, ?.",
+      "options": [
+        "25",
+        "31",
+        "33",
+        "35"
+      ],
+      "correctAnswer": "33",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 9,
+      "topic": "Number Series",
+      "difficulty": "Medium",
+      "question": "Next: 7, 14, 28, 56, 112, ?.",
+      "options": [
+        "196",
+        "214",
+        "224",
+        "236"
+      ],
+      "correctAnswer": "224",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 10,
+      "topic": "Number Series",
+      "difficulty": "Hard",
+      "question": "Next: 1, 2, 6, 24, 120, ?.",
+      "options": [
+        "360",
+        "480",
+        "600",
+        "720"
+      ],
+      "correctAnswer": "720",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 11,
+      "topic": "Alphabet Series",
+      "difficulty": "Easy",
+      "question": "Next: A, C, E, G, ?.",
+      "options": [
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "correctAnswer": "I",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 12,
+      "topic": "Alphabet Series",
+      "difficulty": "Easy",
+      "question": "Next: Z, X, V, T, ?.",
+      "options": [
+        "R",
+        "S",
+        "Q",
+        "P"
+      ],
+      "correctAnswer": "R",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 13,
+      "topic": "Alphabet Series",
+      "difficulty": "Medium",
+      "question": "Missing: B, E, H, K, ?.",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "correctAnswer": "N",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 14,
+      "topic": "Alphabet Series",
+      "difficulty": "Easy",
+      "question": "In reverse alphabet order, what is the 8th letter from the left?",
+      "options": [
+        "R",
+        "S",
+        "T",
+        "U"
+      ],
+      "correctAnswer": "S",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 15,
+      "topic": "Alphabet Series",
+      "difficulty": "Easy",
+      "question": "Which letter is 5th to the right of the 12th letter from the left?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "correctAnswer": "Q",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 16,
+      "topic": "Alphanumeric Series",
+      "difficulty": "Easy",
+      "question": "Next: A1, C3, E5, G7, ?.",
+      "options": [
+        "H8",
+        "I9",
+        "J10",
+        "K11"
+      ],
+      "correctAnswer": "I9",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 17,
+      "topic": "Alphanumeric Series",
+      "difficulty": "Easy",
+      "question": "Missing: B2, D4, F6, H8, ?.",
+      "options": [
+        "I9",
+        "J10",
+        "K11",
+        "L12"
+      ],
+      "correctAnswer": "J10",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 18,
+      "topic": "Alphabet Series",
+      "difficulty": "Medium",
+      "question": "How many letters are between the 7th and 18th letters?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correctAnswer": "10",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 19,
+      "topic": "Alphabet Series",
+      "difficulty": "Medium",
+      "question": "Shift each letter of CAT two places forward. Result?",
+      "options": [
+        "DBU",
+        "ECV",
+        "FDW",
+        "EAT"
+      ],
+      "correctAnswer": "ECV",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 20,
+      "topic": "Alphabet Series",
+      "difficulty": "Medium",
+      "question": "Which letter is midway between the 8th and 18th letters?",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "correctAnswer": "M",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 21,
+      "topic": "Coding-Decoding",
+      "difficulty": "Easy",
+      "question": "If CAT → DBU, then DOG → ?",
+      "options": [
+        "EPH",
+        "EOG",
+        "FPI",
+        "DPH"
+      ],
+      "correctAnswer": "EPH",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 22,
+      "topic": "Coding-Decoding",
+      "difficulty": "Easy",
+      "question": "Using A=1,..., what is PEN as a sum?",
+      "options": [
+        "35",
+        "36",
+        "37",
+        "38"
+      ],
+      "correctAnswer": "35",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 23,
+      "topic": "Coding-Decoding",
+      "difficulty": "Medium",
+      "question": "If TABLE → UBCMF, then CHAIR → ?",
+      "options": [
+        "DIBJS",
+        "DIBIR",
+        "EJCKT",
+        "DHBJS"
+      ],
+      "correctAnswer": "DIBJS",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 24,
+      "topic": "Coding-Decoding",
+      "difficulty": "Medium",
+      "question": "If ROAD → URDG, then BIKE → ?",
+      "options": [
+        "ELNH",
+        "EJNH",
+        "ELMF",
+        "DKMG"
+      ],
+      "correctAnswer": "ELNH",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 25,
+      "topic": "Coding-Decoding",
+      "difficulty": "Easy",
+      "question": "If APPLE → 1-16-16-12-5, then MANGO → ?",
+      "options": [
+        "13-1-14-7-15",
+        "12-1-13-7-14",
+        "13-2-14-8-15",
+        "14-1-14-7-15"
+      ],
+      "correctAnswer": "13-1-14-7-15",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 26,
+      "topic": "Coding-Decoding",
+      "difficulty": "Hard",
+      "question": "If DELHI → 73548 and INDIA → 19413, how is HINDI written?",
+      "options": [
+        "84194",
+        "84193",
+        "81493",
+        "84913"
+      ],
+      "correctAnswer": "84193",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 27,
+      "topic": "Coding-Decoding",
+      "difficulty": "Medium",
+      "question": "If + means -, - means ×, × means ÷, and ÷ means +, find 18 + 6 - 3.",
+      "options": [
+        "0",
+        "12",
+        "36",
+        "45"
+      ],
+      "correctAnswer": "0",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 28,
+      "topic": "Coding-Decoding",
+      "difficulty": "Easy",
+      "question": "If GOOD → HPPE, then BEST → ?",
+      "options": [
+        "CFST",
+        "CFTU",
+        "DFTU",
+        "CFSS"
+      ],
+      "correctAnswer": "CFTU",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 29,
+      "topic": "Coding-Decoding",
+      "difficulty": "Easy",
+      "question": "If MANGO is reversed as OGNAM, then APPLE → ?",
+      "options": [
+        "ELPPA",
+        "ELAPP",
+        "APPLE",
+        "EPPLA"
+      ],
+      "correctAnswer": "ELPPA",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 30,
+      "topic": "Coding-Decoding",
+      "difficulty": "Hard",
+      "question": "Replace each consonant in BRAVE by next consonant and each vowel by next vowel. Result?",
+      "options": [
+        "CSAZF",
+        "CSAVI",
+        "DSAZF",
+        "CSBZF"
+      ],
+      "correctAnswer": "CSAZF",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 31,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "Book : Read :: Food : ?",
+      "options": [
+        "Cook",
+        "Eat",
+        "Buy",
+        "Serve"
+      ],
+      "correctAnswer": "Eat",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 32,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "Bird : Nest :: Lion : ?",
+      "options": [
+        "Den",
+        "Cave",
+        "Forest",
+        "Stable"
+      ],
+      "correctAnswer": "Den",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 33,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "Doctor : Hospital :: Teacher : ?",
+      "options": [
+        "School",
+        "Office",
+        "Court",
+        "Laboratory"
+      ],
+      "correctAnswer": "School",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 34,
+      "topic": "Analogy",
+      "difficulty": "Medium",
+      "question": "Clock : Time :: Thermometer : ?",
+      "options": [
+        "Heat",
+        "Temperature",
+        "Weather",
+        "Pressure"
+      ],
+      "correctAnswer": "Temperature",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 35,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "Fish : Water :: Bird : ?",
+      "options": [
+        "Tree",
+        "Air",
+        "Nest",
+        "Sky"
+      ],
+      "correctAnswer": "Air",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 36,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "8 : 64 :: 11 : ?",
+      "options": [
+        "111",
+        "121",
+        "132",
+        "144"
+      ],
+      "correctAnswer": "121",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 37,
+      "topic": "Analogy",
+      "difficulty": "Medium",
+      "question": "27 : 3 :: 125 : ?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correctAnswer": "5",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 38,
+      "topic": "Analogy",
+      "difficulty": "Easy",
+      "question": "Hand : Glove :: Foot : ?",
+      "options": [
+        "Sock",
+        "Shoe",
+        "Cap",
+        "Belt"
+      ],
+      "correctAnswer": "Shoe",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 39,
+      "topic": "Analogy",
+      "difficulty": "Medium",
+      "question": "6 : 42 :: 8 : ?",
+      "options": [
+        "56",
+        "64",
+        "72",
+        "80"
+      ],
+      "correctAnswer": "72",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 40,
+      "topic": "Analogy",
+      "difficulty": "Medium",
+      "question": "ACE : 135 :: BAD : ?",
+      "options": [
+        "214",
+        "241",
+        "124",
+        "421"
+      ],
+      "correctAnswer": "214",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 41,
+      "topic": "Classification",
+      "difficulty": "Easy",
+      "question": "Odd one out: Apple, Mango, Banana, Carrot.",
+      "options": [
+        "Apple",
+        "Mango",
+        "Banana",
+        "Carrot"
+      ],
+      "correctAnswer": "Carrot",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 42,
+      "topic": "Classification",
+      "difficulty": "Easy",
+      "question": "Odd one out: Square, Rectangle, Triangle, Cube.",
+      "options": [
+        "Square",
+        "Rectangle",
+        "Triangle",
+        "Cube"
+      ],
+      "correctAnswer": "Cube",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 43,
+      "topic": "Classification",
+      "difficulty": "Easy",
+      "question": "Odd one out: January, March, May, June.",
+      "options": [
+        "January",
+        "March",
+        "May",
+        "June"
+      ],
+      "correctAnswer": "June",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 44,
+      "topic": "Classification",
+      "difficulty": "Medium",
+      "question": "Odd one out: 16, 25, 36, 49, 63.",
+      "options": [
+        "25",
+        "36",
+        "49",
+        "63"
+      ],
+      "correctAnswer": "63",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 45,
+      "topic": "Classification",
+      "difficulty": "Medium",
+      "question": "Odd one out: 2, 3, 5, 9, 11.",
+      "options": [
+        "3",
+        "5",
+        "9",
+        "11"
+      ],
+      "correctAnswer": "9",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 46,
+      "topic": "Classification",
+      "difficulty": "Easy",
+      "question": "Odd one out: Mercury, Venus, Earth, Moon.",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Moon"
+      ],
+      "correctAnswer": "Moon",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 47,
+      "topic": "Classification",
+      "difficulty": "Medium",
+      "question": "Odd one out: 8, 27, 64, 100, 125.",
+      "options": [
+        "27",
+        "64",
+        "100",
+        "125"
+      ],
+      "correctAnswer": "100",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 48,
+      "topic": "Classification",
+      "difficulty": "Easy",
+      "question": "Odd one out: Keyboard, Mouse, Monitor, Printer.",
+      "options": [
+        "Keyboard",
+        "Mouse",
+        "Monitor",
+        "Printer"
+      ],
+      "correctAnswer": "Monitor",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 49,
+      "topic": "Classification",
+      "difficulty": "Hard",
+      "question": "Odd one out: 121, 144, 169, 196, 225, 250.",
+      "options": [
+        "169",
+        "196",
+        "225",
+        "250"
+      ],
+      "correctAnswer": "250",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 50,
+      "topic": "Classification",
+      "difficulty": "Medium",
+      "question": "Odd one out: Copper, Iron, Silver, Brass.",
+      "options": [
+        "Copper",
+        "Iron",
+        "Silver",
+        "Brass"
+      ],
+      "correctAnswer": "Brass",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 51,
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "question": "A is father of B. B is sister of C. How is A related to C?",
+      "options": [
+        "Father",
+        "Uncle",
+        "Brother",
+        "Grandfather"
+      ],
+      "correctAnswer": "Father",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 52,
+      "topic": "Blood Relations",
+      "difficulty": "Easy",
+      "question": "P is mother of Q. Q is brother of R. How is P related to R?",
+      "options": [
+        "Sister",
+        "Mother",
+        "Aunt",
+        "Grandmother"
+      ],
+      "correctAnswer": "Mother",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 53,
+      "topic": "Blood Relations",
+      "difficulty": "Medium",
+      "question": "A is brother of B. B is mother of C. How is A related to C?",
+      "options": [
+        "Father",
+        "Uncle",
+        "Brother",
+        "Grandfather"
+      ],
+      "correctAnswer": "Uncle",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 54,
+      "topic": "Blood Relations",
+      "difficulty": "Medium",
+      "question": "X is daughter of Y. Y is son of Z. How is Z related to X?",
+      "options": [
+        "Father",
+        "Mother",
+        "Grandparent",
+        "Uncle"
+      ],
+      "correctAnswer": "Grandparent",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 55,
+      "topic": "Blood Relations",
+      "difficulty": "Medium",
+      "question": "M is wife of N. N is brother of O. How is M related to O?",
+      "options": [
+        "Sister",
+        "Sister-in-law",
+        "Mother",
+        "Aunt"
+      ],
+      "correctAnswer": "Sister-in-law",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 56,
+      "topic": "Blood Relations",
+      "difficulty": "Hard",
+      "question": "A's mother is B's sister. C is B's mother. How is C related to A?",
+      "options": [
+        "Mother",
+        "Aunt",
+        "Grandmother",
+        "Sister"
+      ],
+      "correctAnswer": "Grandmother",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 57,
+      "topic": "Blood Relations",
+      "difficulty": "Medium",
+      "question": "R is father of S. T is mother of R. How is T related to S?",
+      "options": [
+        "Mother",
+        "Aunt",
+        "Grandmother",
+        "Sister"
+      ],
+      "correctAnswer": "Grandmother",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 58,
+      "topic": "Blood Relations",
+      "difficulty": "Hard",
+      "question": "P is son of Q. R is daughter of Q. S is brother of Q. How is S related to P?",
+      "options": [
+        "Father",
+        "Uncle",
+        "Brother",
+        "Grandfather"
+      ],
+      "correctAnswer": "Uncle",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 59,
+      "topic": "Blood Relations",
+      "difficulty": "Hard",
+      "question": "A is married to B. B's sister C is married to D. How is D related to A?",
+      "options": [
+        "Brother",
+        "Brother-in-law",
+        "Uncle",
+        "Cousin"
+      ],
+      "correctAnswer": "Brother-in-law",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 60,
+      "topic": "Blood Relations",
+      "difficulty": "Hard",
+      "question": "K is sister of L. L is father of M. N is mother of K. How is N related to M?",
+      "options": [
+        "Mother",
+        "Aunt",
+        "Grandmother",
+        "Sister"
+      ],
+      "correctAnswer": "Grandmother",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 61,
+      "topic": "Direction Sense",
+      "difficulty": "Easy",
+      "question": "A walks 5 km north and 3 km east. Direction from start?",
+      "options": [
+        "North-West",
+        "North-East",
+        "South-East",
+        "South-West"
+      ],
+      "correctAnswer": "North-East",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 62,
+      "topic": "Direction Sense",
+      "difficulty": "Easy",
+      "question": "A walks south, then turns left. Which direction is he facing?",
+      "options": [
+        "East",
+        "West",
+        "North",
+        "South"
+      ],
+      "correctAnswer": "East",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 63,
+      "topic": "Direction Sense",
+      "difficulty": "Easy",
+      "question": "Ravi walks 8 km east, then 6 km north. Shortest distance?",
+      "options": [
+        "10 km",
+        "12 km",
+        "14 km",
+        "16 km"
+      ],
+      "correctAnswer": "10 km",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 64,
+      "topic": "Direction Sense",
+      "difficulty": "Easy",
+      "question": "Facing north, turn right twice. Direction?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "correctAnswer": "South",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 65,
+      "topic": "Direction Sense",
+      "difficulty": "Medium",
+      "question": "Walk 4 km west, 4 km south, 4 km east. Distance from start?",
+      "options": [
+        "0 km",
+        "4 km",
+        "8 km",
+        "12 km"
+      ],
+      "correctAnswer": "4 km",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 66,
+      "topic": "Direction Sense",
+      "difficulty": "Medium",
+      "question": "Walk 10 km north, 10 east, 10 south, 5 west. Final position?",
+      "options": [
+        "5 km East",
+        "5 km West",
+        "5 km North",
+        "5 km South"
+      ],
+      "correctAnswer": "5 km East",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 67,
+      "topic": "Direction Sense",
+      "difficulty": "Medium",
+      "question": "Facing east, turn 90° clockwise, then 180° anticlockwise. Facing?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "correctAnswer": "West",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 68,
+      "topic": "Direction Sense",
+      "difficulty": "Easy",
+      "question": "If sunrise is behind a person, which direction is the person facing?",
+      "options": [
+        "East",
+        "West",
+        "North",
+        "South"
+      ],
+      "correctAnswer": "West",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 69,
+      "topic": "Direction Sense",
+      "difficulty": "Medium",
+      "question": "A is 5 km north of B. C is 5 km east of B. Direction of C from A?",
+      "options": [
+        "North-East",
+        "South-East",
+        "South-West",
+        "North-West"
+      ],
+      "correctAnswer": "South-East",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 70,
+      "topic": "Direction Sense",
+      "difficulty": "Medium",
+      "question": "Walk 3 km north, 4 km east, 3 km south. Final position?",
+      "options": [
+        "3 km East",
+        "4 km East",
+        "4 km West",
+        "7 km East"
+      ],
+      "correctAnswer": "4 km East",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 71,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "Class of 40. Rahul is 8th from top. Rank from bottom?",
+      "options": [
+        "31st",
+        "32nd",
+        "33rd",
+        "34th"
+      ],
+      "correctAnswer": "33rd",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 72,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "12th from left and 18th from right. Total students?",
+      "options": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "correctAnswer": "29",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 73,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "50 people. A is 15th from left. Position from right?",
+      "options": [
+        "34th",
+        "35th",
+        "36th",
+        "37th"
+      ],
+      "correctAnswer": "36th",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 74,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "B taller than C but shorter than A. D shorter than C. Who is tallest?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctAnswer": "A",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 75,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "P older than Q, Q older than R, S older than P. Youngest?",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "correctAnswer": "R",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 76,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Medium",
+      "question": "A is taller than B but shorter than C. D is shorter than B but taller than E. Who is shortest?",
+      "options": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "correctAnswer": "E",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 77,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "Queue: X is 9th from front and 17th from back. Total?",
+      "options": [
+        "24",
+        "25",
+        "26",
+        "27"
+      ],
+      "correctAnswer": "25",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 78,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Easy",
+      "question": "Raj is 7 ranks above Sam. Sam is 12th. Raj's rank?",
+      "options": [
+        "4th",
+        "5th",
+        "6th",
+        "7th"
+      ],
+      "correctAnswer": "5th",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 79,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Medium",
+      "question": "A is taller than B,C,D; E taller than A; F shorter than D. Second tallest?",
+      "options": [
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      "correctAnswer": "A",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 80,
+      "topic": "Ranking & Ordering",
+      "difficulty": "Medium",
+      "question": "A is 4 places ahead of B. B is 18th. A's rank?",
+      "options": [
+        "13th",
+        "14th",
+        "15th",
+        "16th"
+      ],
+      "correctAnswer": "14th",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 81,
+      "topic": "Syllogism",
+      "difficulty": "Easy",
+      "question": "All cats are animals. All animals are living beings. Conclusion: All cats are living beings.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 82,
+      "topic": "Syllogism",
+      "difficulty": "Easy",
+      "question": "All roses are flowers. Some flowers are red. Conclusion: Some roses are red.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Does not follow",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 83,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "No pen is a pencil. Some pencils are blue. Conclusion: Some blue objects are not pens.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 84,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "Some doctors are writers. All writers are readers. Conclusion: Some doctors are readers.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 85,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "All A are B. No B is C. Conclusion: No A is C.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 86,
+      "topic": "Syllogism",
+      "difficulty": "Hard",
+      "question": "Some books are novels. Some novels are poems. Conclusion: Some books are poems.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Does not follow",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 87,
+      "topic": "Syllogism",
+      "difficulty": "Hard",
+      "question": "All engineers are graduates. Some graduates are artists. Conclusion: Some engineers are artists.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Does not follow",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 88,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "No car is a bike. Some bikes are red. Conclusion: Some red things are not cars.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 89,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "All apples are fruits. No fruit is metal. Conclusion: No apple is metal.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 90,
+      "topic": "Syllogism",
+      "difficulty": "Medium",
+      "question": "Some teachers are musicians. All musicians are artists. Conclusion: Some teachers are artists.",
+      "options": [
+        "Follows",
+        "Does not follow",
+        "Either",
+        "Cannot be determined"
+      ],
+      "correctAnswer": "Follows",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 91,
+      "topic": "Seating Arrangement",
+      "difficulty": "Medium",
+      "question": "Five people A-E sit in a row. A is left end, E right end, B next to A. Who sits in the middle?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctAnswer": "C",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 92,
+      "topic": "Seating Arrangement",
+      "difficulty": "Medium",
+      "question": "P,Q,R,S,T sit in a row. Q is immediately right of P. R immediately left of T. S is right end. Which pair must be consecutive?",
+      "options": [
+        "P-Q",
+        "Q-R",
+        "R-S",
+        "P-T"
+      ],
+      "correctAnswer": "P-Q",
+      "correctOption": "A",
+      "explanation": ""
+    },
+    {
+      "id": 93,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Six people A-F sit in a row. A left end, F right end, B immediately right of A, E immediately left of F, C between B and E. Who sits between C and E?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correctAnswer": "D",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 94,
+      "topic": "Seating Arrangement",
+      "difficulty": "Medium",
+      "question": "Four people P,Q,R,S sit around a square table. P is opposite Q. Who is opposite R?",
+      "options": [
+        "P",
+        "Q",
+        "S",
+        "Cannot determine"
+      ],
+      "correctAnswer": "S",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 95,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Six people A-F. A is second left, B immediately right of A, C right end, D immediately left of C, E between B and D. Who is left end?",
+      "options": [
+        "A",
+        "B",
+        "E",
+        "F"
+      ],
+      "correctAnswer": "F",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 96,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Five people A-E. B immediately right of A, C immediately left of D, E between B and C. Who is center?",
+      "options": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "correctAnswer": "E",
+      "correctOption": "D",
+      "explanation": ""
+    },
+    {
+      "id": 97,
+      "topic": "Seating Arrangement",
+      "difficulty": "Medium",
+      "question": "Four friends sit around a circle. A opposite B. C is right of A. Who is left of A?",
+      "options": [
+        "B",
+        "C",
+        "D",
+        "Cannot determine"
+      ],
+      "correctAnswer": "D",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 98,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Seven people P-V. P is fourth left, Q second left, R immediately right of Q, V right end, S immediately left of V. Who is third left?",
+      "options": [
+        "Q",
+        "R",
+        "P",
+        "T"
+      ],
+      "correctAnswer": "R",
+      "correctOption": "B",
+      "explanation": ""
+    },
+    {
+      "id": 99,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Six people A-F around a circle. A opposite D. B immediately clockwise from A. Who is immediately clockwise from D?",
+      "options": [
+        "B",
+        "C",
+        "E",
+        "F"
+      ],
+      "correctAnswer": "E",
+      "correctOption": "C",
+      "explanation": ""
+    },
+    {
+      "id": 100,
+      "topic": "Seating Arrangement",
+      "difficulty": "Hard",
+      "question": "Five people P-T. Q immediately left of R. S immediately right of R. P left end. Who is right end?",
+      "options": [
+        "P",
+        "Q",
+        "S",
+        "T"
+      ],
+      "correctAnswer": "T",
+      "correctOption": "D",
+      "explanation": ""
+    }
+  ]
+}

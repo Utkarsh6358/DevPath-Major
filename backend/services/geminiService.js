@@ -1,33 +1,54 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const getGenAI = () => new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
+
+const CANDIDATE_MODELS = [
+    'gemini-3.5-flash-lite',
+    'gemini-3.5-flash',
+    'gemini-3.8-flash',
+];
 
 /**
  * Send a prompt to Gemini and get back a parsed JSON object.
+ * Tries modern active candidate models if one experiences a spike or 404.
  * @param {string} systemPrompt - Persona and context for the model
  * @param {string} userPrompt - The actual user/task request
  * @returns {Promise<Object>} Parsed JSON response from Gemini
  */
 export const generateContent = async (systemPrompt, userPrompt) => {
-    try {
-        const model = genAI.getGenerativeModel({
-            model: 'gemini-2.0-flash',
-            generationConfig: {
-                responseMimeType: 'application/json',
-            },
-            systemInstruction: systemPrompt,
-        });
+    const genAI = getGenAI();
+    let lastError = null;
 
-        const result = await model.generateContent(userPrompt);
-        const responseText = result.response.text();
+    for (const modelName of CANDIDATE_MODELS) {
+        try {
+            const model = genAI.getGenerativeModel({
+                model: modelName,
+                generationConfig: {
+                    responseMimeType: 'application/json',
+                    temperature: 0.1,
+                },
+                systemInstruction: systemPrompt || undefined,
+            });
 
-        // Parse and validate JSON
-        const parsed = JSON.parse(responseText);
-        return parsed;
-    } catch (error) {
-        if (error instanceof SyntaxError) {
-            throw new Error(`Gemini returned invalid JSON: ${error.message}`);
+            const result = await model.generateContent(userPrompt);
+            const responseText = result.response.text();
+
+            if (!responseText) continue;
+
+            // Strip code fences if returned despite responseMimeType
+            const cleaned = responseText
+                .replace(/^```json\s*/i, '')
+                .replace(/^```\s*/i, '')
+                .replace(/```\s*$/i, '')
+                .trim();
+
+            const parsed = JSON.parse(cleaned);
+            return parsed;
+        } catch (error) {
+            lastError = error;
+            console.warn(`[Gemini] Model ${modelName} call failed:`, error.message);
         }
-        throw new Error(`Gemini API error: ${error.message}`);
     }
+
+    throw new Error(`Gemini API error across all models: ${lastError?.message || 'Unknown failure'}`);
 };

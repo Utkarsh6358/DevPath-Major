@@ -1,0 +1,1526 @@
+{
+  "title": "100 Important Verbal Ability MCQs",
+  "description": "Placement-focused verbal ability question bank covering vocabulary, grammar, sentence correction, idioms, para jumbles and reading comprehension.",
+  "total_questions": 100,
+  "question_type": "multiple_choice",
+  "option_format": "A-D",
+  "difficulty_distribution": {
+    "Easy": 43,
+    "Medium": 48,
+    "Hard": 9
+  },
+  "topics": [
+    "Antonyms",
+    "Fill in the Blanks",
+    "Grammar",
+    "Idioms & Phrases",
+    "One Word Substitution",
+    "Para Jumbles",
+    "Reading Comprehension",
+    "Sentence Improvement",
+    "Synonyms"
+  ],
+  "instructions": "Select one correct option for each question. Each question has exactly one correct answer.",
+  "questions": [
+    {
+      "id": 1,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the word closest in meaning to 'Abundant'.",
+      "options": [
+        "Scarce",
+        "Plentiful",
+        "Tiny",
+        "Weak"
+      ],
+      "correctAnswer": "Plentiful",
+      "correctOption": "B",
+      "explanation": "'Abundant' means available in large quantities. 'Plentiful' has the same meaning."
+    },
+    {
+      "id": 2,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Benevolent'.",
+      "options": [
+        "Cruel",
+        "Kind",
+        "Lazy",
+        "Proud"
+      ],
+      "correctAnswer": "Kind",
+      "correctOption": "B",
+      "explanation": "'Benevolent' describes someone kind and well-meaning. Therefore, 'Kind' is correct."
+    },
+    {
+      "id": 3,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Candid'.",
+      "options": [
+        "Frank",
+        "Secretive",
+        "Angry",
+        "Careless"
+      ],
+      "correctAnswer": "Frank",
+      "correctOption": "A",
+      "explanation": "'Candid' means honest, direct, and frank in speech."
+    },
+    {
+      "id": 4,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Diligent'.",
+      "options": [
+        "Lazy",
+        "Hardworking",
+        "Careless",
+        "Slow"
+      ],
+      "correctAnswer": "Hardworking",
+      "correctOption": "B",
+      "explanation": "'Diligent' means showing careful and persistent effort. Hence, 'Hardworking'."
+    },
+    {
+      "id": 5,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Eloquent'.",
+      "options": [
+        "Fluent",
+        "Silent",
+        "Confused",
+        "Rough"
+      ],
+      "correctAnswer": "Fluent",
+      "correctOption": "A",
+      "explanation": "'Eloquent' means fluent or persuasive in speaking or writing."
+    },
+    {
+      "id": 6,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Fragile'.",
+      "options": [
+        "Strong",
+        "Delicate",
+        "Heavy",
+        "Stable"
+      ],
+      "correctAnswer": "Delicate",
+      "correctOption": "B",
+      "explanation": "'Fragile' means easily broken or damaged. 'Delicate' is the closest synonym."
+    },
+    {
+      "id": 7,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Hostile'.",
+      "options": [
+        "Friendly",
+        "Unfriendly",
+        "Helpful",
+        "Neutral"
+      ],
+      "correctAnswer": "Unfriendly",
+      "correctOption": "B",
+      "explanation": "'Hostile' means unfriendly or antagonistic."
+    },
+    {
+      "id": 8,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Impartial'.",
+      "options": [
+        "Biased",
+        "Unbiased",
+        "Emotional",
+        "Strict"
+      ],
+      "correctAnswer": "Unbiased",
+      "correctOption": "B",
+      "explanation": "'Impartial' means unbiased and fair, without favoring either side."
+    },
+    {
+      "id": 9,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Meticulous'.",
+      "options": [
+        "Careless",
+        "Very careful",
+        "Quick",
+        "Forgetful"
+      ],
+      "correctAnswer": "Very careful",
+      "correctOption": "B",
+      "explanation": "'Meticulous' means extremely careful and attentive to detail."
+    },
+    {
+      "id": 10,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Obsolete'.",
+      "options": [
+        "Modern",
+        "Outdated",
+        "Useful",
+        "Popular"
+      ],
+      "correctAnswer": "Outdated",
+      "correctOption": "B",
+      "explanation": "'Obsolete' means no longer in use or outdated."
+    },
+    {
+      "id": 11,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Prudent'.",
+      "options": [
+        "Wise",
+        "Reckless",
+        "Foolish",
+        "Careless"
+      ],
+      "correctAnswer": "Wise",
+      "correctOption": "A",
+      "explanation": "'Prudent' means wise and careful when making decisions."
+    },
+    {
+      "id": 12,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Rapid'.",
+      "options": [
+        "Slow",
+        "Fast",
+        "Weak",
+        "Late"
+      ],
+      "correctAnswer": "Fast",
+      "correctOption": "B",
+      "explanation": "'Rapid' means happening quickly or at a high speed."
+    },
+    {
+      "id": 13,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Reluctant'.",
+      "options": [
+        "Eager",
+        "Unwilling",
+        "Happy",
+        "Certain"
+      ],
+      "correctAnswer": "Unwilling",
+      "correctOption": "B",
+      "explanation": "'Reluctant' means unwilling or hesitant to do something."
+    },
+    {
+      "id": 14,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "question": "Choose the synonym of 'Transparent'.",
+      "options": [
+        "Clear",
+        "Dark",
+        "Hidden",
+        "Complex"
+      ],
+      "correctAnswer": "Clear",
+      "correctOption": "A",
+      "explanation": "'Transparent' can mean clear or easy to understand. Here, 'Clear' is the intended synonym."
+    },
+    {
+      "id": 15,
+      "topic": "Synonyms",
+      "difficulty": "Medium",
+      "question": "Choose the synonym of 'Vigilant'.",
+      "options": [
+        "Watchful",
+        "Sleepy",
+        "Careless",
+        "Confused"
+      ],
+      "correctAnswer": "Watchful",
+      "correctOption": "A",
+      "explanation": "'Vigilant' means watchful and alert, especially to possible danger."
+    },
+    {
+      "id": 16,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Ancient'.",
+      "options": [
+        "Old",
+        "Modern",
+        "Historic",
+        "Past"
+      ],
+      "correctAnswer": "Modern",
+      "correctOption": "B",
+      "explanation": "'Ancient' refers to something very old. Its opposite is 'Modern'."
+    },
+    {
+      "id": 17,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Artificial'.",
+      "options": [
+        "Synthetic",
+        "Natural",
+        "Man-made",
+        "False"
+      ],
+      "correctAnswer": "Natural",
+      "correctOption": "B",
+      "explanation": "'Artificial' means made by humans rather than occurring naturally. Its antonym is 'Natural'."
+    },
+    {
+      "id": 18,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Expand'.",
+      "options": [
+        "Increase",
+        "Contract",
+        "Grow",
+        "Extend"
+      ],
+      "correctAnswer": "Contract",
+      "correctOption": "B",
+      "explanation": "'Expand' means become larger. Its opposite is 'Contract', meaning become smaller."
+    },
+    {
+      "id": 19,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Genuine'.",
+      "options": [
+        "Real",
+        "Authentic",
+        "Fake",
+        "Original"
+      ],
+      "correctAnswer": "Fake",
+      "correctOption": "C",
+      "explanation": "'Genuine' means real or authentic. Its opposite is 'Fake'."
+    },
+    {
+      "id": 20,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Humble'.",
+      "options": [
+        "Modest",
+        "Arrogant",
+        "Simple",
+        "Polite"
+      ],
+      "correctAnswer": "Arrogant",
+      "correctOption": "B",
+      "explanation": "'Humble' means modest and not arrogant. Its opposite is 'Arrogant'."
+    },
+    {
+      "id": 21,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Mandatory'.",
+      "options": [
+        "Required",
+        "Compulsory",
+        "Optional",
+        "Necessary"
+      ],
+      "correctAnswer": "Optional",
+      "correctOption": "C",
+      "explanation": "'Mandatory' means required or compulsory. Its opposite is 'Optional'."
+    },
+    {
+      "id": 22,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Optimistic'.",
+      "options": [
+        "Hopeful",
+        "Positive",
+        "Pessimistic",
+        "Confident"
+      ],
+      "correctAnswer": "Pessimistic",
+      "correctOption": "C",
+      "explanation": "'Optimistic' means hopeful or positive about the future. Its opposite is 'Pessimistic'."
+    },
+    {
+      "id": 23,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Permanent'.",
+      "options": [
+        "Temporary",
+        "Stable",
+        "Fixed",
+        "Constant"
+      ],
+      "correctAnswer": "Temporary",
+      "correctOption": "A",
+      "explanation": "'Permanent' means lasting indefinitely. Its opposite is 'Temporary'."
+    },
+    {
+      "id": 24,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Rigid'.",
+      "options": [
+        "Strict",
+        "Flexible",
+        "Hard",
+        "Firm"
+      ],
+      "correctAnswer": "Flexible",
+      "correctOption": "B",
+      "explanation": "'Rigid' means stiff or inflexible. Its opposite is 'Flexible'."
+    },
+    {
+      "id": 25,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Scarce'.",
+      "options": [
+        "Rare",
+        "Limited",
+        "Abundant",
+        "Insufficient"
+      ],
+      "correctAnswer": "Abundant",
+      "correctOption": "C",
+      "explanation": "'Scarce' means available in insufficient quantity. Its opposite is 'Abundant'."
+    },
+    {
+      "id": 26,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Superior'.",
+      "options": [
+        "Better",
+        "Higher",
+        "Inferior",
+        "Excellent"
+      ],
+      "correctAnswer": "Inferior",
+      "correctOption": "C",
+      "explanation": "'Superior' means higher or better in quality. Its opposite is 'Inferior'."
+    },
+    {
+      "id": 27,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Transparent'.",
+      "options": [
+        "Clear",
+        "Opaque",
+        "Visible",
+        "Open"
+      ],
+      "correctAnswer": "Opaque",
+      "correctOption": "B",
+      "explanation": "'Transparent' means allowing light through or being clear. Its opposite is 'Opaque'."
+    },
+    {
+      "id": 28,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Victory'.",
+      "options": [
+        "Success",
+        "Defeat",
+        "Triumph",
+        "Win"
+      ],
+      "correctAnswer": "Defeat",
+      "correctOption": "B",
+      "explanation": "'Victory' means success in a contest. Its opposite is 'Defeat'."
+    },
+    {
+      "id": 29,
+      "topic": "Antonyms",
+      "difficulty": "Medium",
+      "question": "Choose the antonym of 'Wisdom'.",
+      "options": [
+        "Knowledge",
+        "Foolishness",
+        "Intelligence",
+        "Learning"
+      ],
+      "correctAnswer": "Foolishness",
+      "correctOption": "B",
+      "explanation": "'Wisdom' means good judgment based on knowledge and experience. Its opposite is 'Foolishness'."
+    },
+    {
+      "id": 30,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "question": "Choose the antonym of 'Artificial'.",
+      "options": [
+        "Natural",
+        "Synthetic",
+        "Plastic",
+        "Manufactured"
+      ],
+      "correctAnswer": "Natural",
+      "correctOption": "A",
+      "explanation": "'Artificial' means man-made. Its opposite is 'Natural'."
+    },
+    {
+      "id": 31,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the grammatically correct sentence.",
+      "options": [
+        "He go to college daily.",
+        "He goes to college daily.",
+        "He going to college daily.",
+        "He gone to college daily."
+      ],
+      "correctAnswer": "He goes to college daily.",
+      "correctOption": "B",
+      "explanation": "With the singular subject 'He', the simple present verb takes '-s': 'He goes'."
+    },
+    {
+      "id": 32,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She have completed the work.",
+        "She has completed the work.",
+        "She having completed the work.",
+        "She complete the work."
+      ],
+      "correctAnswer": "She has completed the work.",
+      "correctOption": "B",
+      "explanation": "The singular subject 'She' takes 'has' in the present perfect: 'She has completed'."
+    },
+    {
+      "id": 33,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Identify the error: 'Each of the students have submitted the assignment.'",
+      "options": [
+        "Each",
+        "of the students",
+        "have submitted",
+        "No error"
+      ],
+      "correctAnswer": "have submitted",
+      "correctOption": "C",
+      "explanation": "'Each' is singular, so the verb must be 'has submitted', not 'have submitted'."
+    },
+    {
+      "id": 34,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct form: 'Neither Ram nor his friends ___ coming.'",
+      "options": [
+        "is",
+        "are",
+        "was",
+        "has"
+      ],
+      "correctAnswer": "are",
+      "correctOption": "B",
+      "explanation": "With 'neither...nor', the verb agrees with the nearer subject. 'Friends' is plural, so 'are' is correct."
+    },
+    {
+      "id": 35,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Identify the error: 'He is senior than me.'",
+      "options": [
+        "He",
+        "is senior",
+        "than me",
+        "No error"
+      ],
+      "correctAnswer": "than me",
+      "correctOption": "C",
+      "explanation": "The standard construction is 'senior to', not 'senior than'."
+    },
+    {
+      "id": 36,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "I have seen him yesterday.",
+        "I saw him yesterday.",
+        "I had saw him yesterday.",
+        "I see him yesterday."
+      ],
+      "correctAnswer": "I saw him yesterday.",
+      "correctOption": "B",
+      "explanation": "A completed action at a definite past time ('yesterday') normally takes the simple past: 'saw'."
+    },
+    {
+      "id": 37,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Choose the correct form: 'The news ___ true.'",
+      "options": [
+        "are",
+        "were",
+        "is",
+        "have"
+      ],
+      "correctAnswer": "is",
+      "correctOption": "C",
+      "explanation": "'News' is grammatically singular, so it takes 'is'."
+    },
+    {
+      "id": 38,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Identify the error: 'One of my friend lives in Delhi.'",
+      "options": [
+        "One",
+        "of my friend",
+        "lives in Delhi",
+        "No error"
+      ],
+      "correctAnswer": "of my friend",
+      "correctOption": "B",
+      "explanation": "After 'one of', use a plural noun: 'one of my friends'."
+    },
+    {
+      "id": 39,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She is good in mathematics.",
+        "She is good at mathematics.",
+        "She is good on mathematics.",
+        "She is good with mathematics."
+      ],
+      "correctAnswer": "She is good at mathematics.",
+      "correctOption": "B",
+      "explanation": "The standard expression is 'good at' a subject or activity."
+    },
+    {
+      "id": 40,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Choose the correct form: 'If I ___ rich, I would travel the world.'",
+      "options": [
+        "am",
+        "was",
+        "were",
+        "be"
+      ],
+      "correctAnswer": "were",
+      "correctOption": "C",
+      "explanation": "In a hypothetical or contrary-to-fact condition, 'were' is traditionally used: 'If I were rich...'."
+    },
+    {
+      "id": 41,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "He has been working here since five years.",
+        "He has been working here for five years.",
+        "He is working here since five years.",
+        "He worked here since five years."
+      ],
+      "correctAnswer": "He has been working here for five years.",
+      "correctOption": "B",
+      "explanation": "Use 'for' with a duration such as 'five years'; use 'since' with a starting point."
+    },
+    {
+      "id": 42,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Identify the error: 'The furniture in this room are expensive.'",
+      "options": [
+        "The furniture",
+        "in this room",
+        "are expensive",
+        "No error"
+      ],
+      "correctAnswer": "are expensive",
+      "correctOption": "C",
+      "explanation": "'Furniture' is an uncountable singular noun, so it takes 'is', not 'are'."
+    },
+    {
+      "id": 43,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct article: 'He is ___ honest man.'",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "correctAnswer": "an",
+      "correctOption": "B",
+      "explanation": "'Honest' begins with a vowel sound, so the correct article is 'an'."
+    },
+    {
+      "id": 44,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct preposition: 'She is interested ___ music.'",
+      "options": [
+        "on",
+        "at",
+        "in",
+        "for"
+      ],
+      "correctAnswer": "in",
+      "correctOption": "C",
+      "explanation": "The standard collocation is 'interested in'."
+    },
+    {
+      "id": 45,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "Between you and I, this is wrong.",
+        "Between you and me, this is wrong.",
+        "Between you and myself, this is wrong.",
+        "Between yours and me, this is wrong."
+      ],
+      "correctAnswer": "Between you and me, this is wrong.",
+      "correctOption": "B",
+      "explanation": "After the preposition 'between', use the object pronoun 'me', not 'I'."
+    },
+    {
+      "id": 46,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Identify the error: 'She did not went to the office.'",
+      "options": [
+        "She",
+        "did not",
+        "went",
+        "No error"
+      ],
+      "correctAnswer": "went",
+      "correctOption": "C",
+      "explanation": "After 'did not', the main verb must be in the base form: 'did not go'."
+    },
+    {
+      "id": 47,
+      "topic": "Grammar",
+      "difficulty": "Easy",
+      "question": "Choose the correct form: 'The committee ___ decided to postpone the meeting.'",
+      "options": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "correctAnswer": "has",
+      "correctOption": "B",
+      "explanation": "Here 'committee' is treated as a singular collective noun, so 'has' is correct."
+    },
+    {
+      "id": 48,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "There are less people here today.",
+        "There are fewer people here today.",
+        "There is fewer people here today.",
+        "There are lesser people here today."
+      ],
+      "correctAnswer": "There are fewer people here today.",
+      "correctOption": "B",
+      "explanation": "Use 'fewer' with countable plural nouns such as 'people'; 'less' is normally used with uncountable nouns."
+    },
+    {
+      "id": 49,
+      "topic": "Grammar",
+      "difficulty": "Medium",
+      "question": "Choose the correct form: 'By next month, I ___ this course.'",
+      "options": [
+        "complete",
+        "completed",
+        "will have completed",
+        "am completing"
+      ],
+      "correctAnswer": "will have completed",
+      "correctOption": "C",
+      "explanation": "'By next month' indicates an action completed before a future point, so the future perfect 'will have completed' fits."
+    },
+    {
+      "id": 50,
+      "topic": "Grammar",
+      "difficulty": "Hard",
+      "question": "Identify the error: 'No sooner did he arrive when the meeting started.'",
+      "options": [
+        "No sooner",
+        "did he arrive",
+        "when",
+        "No error"
+      ],
+      "correctAnswer": "when",
+      "correctOption": "C",
+      "explanation": "The correct correlative structure is 'No sooner...than', not 'No sooner...when'."
+    },
+    {
+      "id": 51,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "The manager asked the employees to ___ the report before Friday.",
+      "options": [
+        "submit",
+        "submits",
+        "submitted",
+        "submitting"
+      ],
+      "correctAnswer": "submit",
+      "correctOption": "A",
+      "explanation": "After 'asked the employees to', use the base form 'submit'."
+    },
+    {
+      "id": 52,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "She was tired, ___ she continued working.",
+      "options": [
+        "because",
+        "but",
+        "so",
+        "unless"
+      ],
+      "correctAnswer": "but",
+      "correctOption": "B",
+      "explanation": "The second clause contrasts with the first, so the conjunction 'but' is appropriate."
+    },
+    {
+      "id": 53,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "The project was delayed ___ heavy rainfall.",
+      "options": [
+        "because of",
+        "although",
+        "despite",
+        "unless"
+      ],
+      "correctAnswer": "because of",
+      "correctOption": "A",
+      "explanation": "'Because of' is followed by a noun phrase such as 'heavy rainfall', expressing the cause of the delay."
+    },
+    {
+      "id": 54,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "He is capable ___ solving difficult problems.",
+      "options": [
+        "to",
+        "of",
+        "for",
+        "with"
+      ],
+      "correctAnswer": "of",
+      "correctOption": "B",
+      "explanation": "The standard expression is 'capable of' + gerund/noun."
+    },
+    {
+      "id": 55,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "I prefer tea ___ coffee.",
+      "options": [
+        "than",
+        "over",
+        "to",
+        "from"
+      ],
+      "correctAnswer": "to",
+      "correctOption": "C",
+      "explanation": "The correct preference structure is 'prefer A to B'."
+    },
+    {
+      "id": 56,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "The candidate was selected ___ his excellent performance.",
+      "options": [
+        "because",
+        "because of",
+        "although",
+        "despite"
+      ],
+      "correctAnswer": "because of",
+      "correctOption": "B",
+      "explanation": "'Because of' is followed by a noun phrase, 'his excellent performance'."
+    },
+    {
+      "id": 57,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "Hardly had I reached the station ___ the train left.",
+      "options": [
+        "than",
+        "when",
+        "then",
+        "and"
+      ],
+      "correctAnswer": "when",
+      "correctOption": "B",
+      "explanation": "The standard structure is 'Hardly...when'."
+    },
+    {
+      "id": 58,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "If you work hard, you ___ succeed.",
+      "options": [
+        "would",
+        "will",
+        "might have",
+        "had"
+      ],
+      "correctAnswer": "will",
+      "correctOption": "B",
+      "explanation": "In a first conditional sentence, use present simple after 'if' and 'will' in the result clause."
+    },
+    {
+      "id": 59,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "The instructions were so clear that everyone could ___ them.",
+      "options": [
+        "understand",
+        "understood",
+        "understanding",
+        "understands"
+      ],
+      "correctAnswer": "understand",
+      "correctOption": "A",
+      "explanation": "After 'could', use the base verb 'understand'."
+    },
+    {
+      "id": 60,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "He apologized ___ being late.",
+      "options": [
+        "for",
+        "to",
+        "with",
+        "at"
+      ],
+      "correctAnswer": "for",
+      "correctOption": "A",
+      "explanation": "The standard expression is 'apologize for' something."
+    },
+    {
+      "id": 61,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "The new policy will come ___ effect next month.",
+      "options": [
+        "on",
+        "in",
+        "into",
+        "at"
+      ],
+      "correctAnswer": "into",
+      "correctOption": "C",
+      "explanation": "The standard phrase is 'come into effect', meaning begin to operate."
+    },
+    {
+      "id": 62,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "She has been absent ___ Monday.",
+      "options": [
+        "for",
+        "since",
+        "from",
+        "by"
+      ],
+      "correctAnswer": "since",
+      "correctOption": "B",
+      "explanation": "Use 'since' with a specific starting point such as Monday."
+    },
+    {
+      "id": 63,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Easy",
+      "question": "We should act ___ before the situation gets worse.",
+      "options": [
+        "quick",
+        "quickly",
+        "quicker",
+        "quickness"
+      ],
+      "correctAnswer": "quickly",
+      "correctOption": "B",
+      "explanation": "'Quickly' is an adverb modifying the verb 'act'."
+    },
+    {
+      "id": 64,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Medium",
+      "question": "The results were different ___ what we expected.",
+      "options": [
+        "than",
+        "from",
+        "to",
+        "with"
+      ],
+      "correctAnswer": "from",
+      "correctOption": "B",
+      "explanation": "The standard expression is 'different from'."
+    },
+    {
+      "id": 65,
+      "topic": "Fill in the Blanks",
+      "difficulty": "Hard",
+      "question": "It is high time we ___ action.",
+      "options": [
+        "take",
+        "took",
+        "taken",
+        "taking"
+      ],
+      "correctAnswer": "took",
+      "correctOption": "B",
+      "explanation": "The phrase 'It is high time' is followed by a past-tense form: 'we took action'."
+    },
+    {
+      "id": 66,
+      "topic": "Sentence Improvement",
+      "difficulty": "Easy",
+      "question": "Improve: 'He is knowing the answer.'",
+      "options": [
+        "He knows the answer.",
+        "He know the answer.",
+        "He has knowing the answer.",
+        "No improvement"
+      ],
+      "correctAnswer": "He knows the answer.",
+      "correctOption": "A",
+      "explanation": "'Know' is normally a stative verb and is not generally used in the continuous form. 'He knows' is correct."
+    },
+    {
+      "id": 67,
+      "topic": "Sentence Improvement",
+      "difficulty": "Medium",
+      "question": "Improve: 'She is senior than me.'",
+      "options": [
+        "She is senior to me.",
+        "She is senior from me.",
+        "She is senior over me.",
+        "No improvement"
+      ],
+      "correctAnswer": "She is senior to me.",
+      "correctOption": "A",
+      "explanation": "The standard construction is 'senior to'."
+    },
+    {
+      "id": 68,
+      "topic": "Sentence Improvement",
+      "difficulty": "Easy",
+      "question": "Improve: 'I am having two brothers.'",
+      "options": [
+        "I have two brothers.",
+        "I has two brothers.",
+        "I had having two brothers.",
+        "No improvement"
+      ],
+      "correctAnswer": "I have two brothers.",
+      "correctOption": "A",
+      "explanation": "For possession, use the simple present 'I have', not the continuous 'I am having'."
+    },
+    {
+      "id": 69,
+      "topic": "Sentence Improvement",
+      "difficulty": "Medium",
+      "question": "Improve: 'He returned back home yesterday.'",
+      "options": [
+        "He returned home yesterday.",
+        "He returned back to home yesterday.",
+        "He return home yesterday.",
+        "No improvement"
+      ],
+      "correctAnswer": "He returned home yesterday.",
+      "correctOption": "A",
+      "explanation": "'Return' already contains the idea of going back, so 'returned back' is redundant."
+    },
+    {
+      "id": 70,
+      "topic": "Sentence Improvement",
+      "difficulty": "Medium",
+      "question": "Improve: 'Discuss about the issue with your manager.'",
+      "options": [
+        "Discuss the issue with your manager.",
+        "Discuss about the issue to your manager.",
+        "Discuss on the issue with your manager.",
+        "No improvement"
+      ],
+      "correctAnswer": "Discuss the issue with your manager.",
+      "correctOption": "A",
+      "explanation": "'Discuss' is transitive and takes its object directly: 'discuss the issue', not 'discuss about the issue'."
+    },
+    {
+      "id": 71,
+      "topic": "Sentence Improvement",
+      "difficulty": "Easy",
+      "question": "Improve: 'She did not knew the answer.'",
+      "options": [
+        "She did not know the answer.",
+        "She did not knows the answer.",
+        "She had not knew the answer.",
+        "No improvement"
+      ],
+      "correctAnswer": "She did not know the answer.",
+      "correctOption": "A",
+      "explanation": "After 'did not', use the base form 'know'."
+    },
+    {
+      "id": 72,
+      "topic": "Sentence Improvement",
+      "difficulty": "Medium",
+      "question": "Improve: 'He is one of the best player in the team.'",
+      "options": [
+        "He is one of the best players in the team.",
+        "He is one of the better player in the team.",
+        "He is one of best player in the team.",
+        "No improvement"
+      ],
+      "correctAnswer": "He is one of the best players in the team.",
+      "correctOption": "A",
+      "explanation": "The phrase 'one of the best' requires a plural noun: 'players'."
+    },
+    {
+      "id": 73,
+      "topic": "Sentence Improvement",
+      "difficulty": "Medium",
+      "question": "Improve: 'The reason is because he was late.'",
+      "options": [
+        "The reason is that he was late.",
+        "The reason because he was late.",
+        "The reason is due because he was late.",
+        "No improvement"
+      ],
+      "correctAnswer": "The reason is that he was late.",
+      "correctOption": "A",
+      "explanation": "The standard construction is 'the reason is that...', not 'the reason is because...'."
+    },
+    {
+      "id": 74,
+      "topic": "Sentence Improvement",
+      "difficulty": "Hard",
+      "question": "Improve: 'Despite of being tired, he continued working.'",
+      "options": [
+        "Despite being tired, he continued working.",
+        "Despite he was tired, he continued working.",
+        "Despite of tired, he continued working.",
+        "No improvement"
+      ],
+      "correctAnswer": "Despite being tired, he continued working.",
+      "correctOption": "A",
+      "explanation": "'Despite' is followed directly by a noun or gerund. Therefore, 'Despite being tired' is correct."
+    },
+    {
+      "id": 75,
+      "topic": "Sentence Improvement",
+      "difficulty": "Hard",
+      "question": "Improve: 'Unless you do not study, you will fail.'",
+      "options": [
+        "Unless you study, you will fail.",
+        "Unless you do not study, you will pass.",
+        "Unless you study, you will pass.",
+        "No improvement"
+      ],
+      "correctAnswer": "Unless you study, you will fail.",
+      "correctOption": "A",
+      "explanation": "'Unless' already expresses a negative condition, so 'Unless you study, you will fail' avoids the double negative."
+    },
+    {
+      "id": 76,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Easy",
+      "question": "What does 'Break the ice' mean?",
+      "options": [
+        "Start a conversation",
+        "Break something",
+        "End a meeting",
+        "Create a problem"
+      ],
+      "correctAnswer": "Start a conversation",
+      "correctOption": "A",
+      "explanation": "'Break the ice' means to start a conversation or make people feel more comfortable in a social situation."
+    },
+    {
+      "id": 77,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Easy",
+      "question": "What does 'A blessing in disguise' mean?",
+      "options": [
+        "A hidden benefit",
+        "A visible problem",
+        "A bad decision",
+        "A religious ritual"
+      ],
+      "correctAnswer": "A hidden benefit",
+      "correctOption": "A",
+      "explanation": "A 'blessing in disguise' is something that initially seems bad but turns out to have a beneficial result."
+    },
+    {
+      "id": 78,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Medium",
+      "question": "What does 'Hit the nail on the head' mean?",
+      "options": [
+        "Miss the point",
+        "Do something exactly right",
+        "Work with tools",
+        "Avoid an issue"
+      ],
+      "correctAnswer": "Do something exactly right",
+      "correctOption": "B",
+      "explanation": "'Hit the nail on the head' means to identify or describe something exactly correctly."
+    },
+    {
+      "id": 79,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Easy",
+      "question": "What does 'Once in a blue moon' mean?",
+      "options": [
+        "Very often",
+        "Very rarely",
+        "Every month",
+        "At night"
+      ],
+      "correctAnswer": "Very rarely",
+      "correctOption": "B",
+      "explanation": "'Once in a blue moon' means something happens very rarely."
+    },
+    {
+      "id": 80,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Medium",
+      "question": "What does 'Bite the bullet' mean?",
+      "options": [
+        "Avoid responsibility",
+        "Face a difficult situation bravely",
+        "Eat quickly",
+        "Make a joke"
+      ],
+      "correctAnswer": "Face a difficult situation bravely",
+      "correctOption": "B",
+      "explanation": "'Bite the bullet' means to face a difficult or unpleasant situation with courage."
+    },
+    {
+      "id": 81,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Easy",
+      "question": "What does 'Piece of cake' mean?",
+      "options": [
+        "Very difficult",
+        "Very easy",
+        "Very expensive",
+        "Very sweet"
+      ],
+      "correctAnswer": "Very easy",
+      "correctOption": "B",
+      "explanation": "'Piece of cake' is an idiom meaning something is very easy."
+    },
+    {
+      "id": 82,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Medium",
+      "question": "What does 'Under the weather' mean?",
+      "options": [
+        "Outside",
+        "Feeling unwell",
+        "Feeling excited",
+        "Traveling"
+      ],
+      "correctAnswer": "Feeling unwell",
+      "correctOption": "B",
+      "explanation": "'Under the weather' means feeling ill or unwell."
+    },
+    {
+      "id": 83,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Medium",
+      "question": "What does 'Spill the beans' mean?",
+      "options": [
+        "Cook food",
+        "Reveal a secret",
+        "Waste money",
+        "Make a mistake"
+      ],
+      "correctAnswer": "Reveal a secret",
+      "correctOption": "B",
+      "explanation": "'Spill the beans' means to reveal secret or confidential information."
+    },
+    {
+      "id": 84,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Easy",
+      "question": "What does 'Cost an arm and a leg' mean?",
+      "options": [
+        "Be free",
+        "Be very expensive",
+        "Be dangerous",
+        "Be painful"
+      ],
+      "correctAnswer": "Be very expensive",
+      "correctOption": "B",
+      "explanation": "'Cost an arm and a leg' means something is extremely expensive."
+    },
+    {
+      "id": 85,
+      "topic": "Idioms & Phrases",
+      "difficulty": "Medium",
+      "question": "What does 'Call it a day' mean?",
+      "options": [
+        "Start working",
+        "Stop working for the day",
+        "Make a phone call",
+        "Plan tomorrow"
+      ],
+      "correctAnswer": "Stop working for the day",
+      "correctOption": "B",
+      "explanation": "'Call it a day' means to stop working for the day."
+    },
+    {
+      "id": 86,
+      "topic": "One Word Substitution",
+      "difficulty": "Easy",
+      "question": "A person who writes books is called a:",
+      "options": [
+        "Biographer",
+        "Author",
+        "Editor",
+        "Publisher"
+      ],
+      "correctAnswer": "Author",
+      "correctOption": "B",
+      "explanation": "An 'author' is a person who writes books or other literary works."
+    },
+    {
+      "id": 87,
+      "topic": "One Word Substitution",
+      "difficulty": "Medium",
+      "question": "A person who loves mankind is called a:",
+      "options": [
+        "Misanthrope",
+        "Philanthropist",
+        "Optimist",
+        "Patriot"
+      ],
+      "correctAnswer": "Philanthropist",
+      "correctOption": "B",
+      "explanation": "A 'philanthropist' is a person who seeks to promote the welfare of others, often through charitable actions."
+    },
+    {
+      "id": 88,
+      "topic": "One Word Substitution",
+      "difficulty": "Easy",
+      "question": "A place where books are kept for reading or borrowing is a:",
+      "options": [
+        "Laboratory",
+        "Library",
+        "Museum",
+        "Gallery"
+      ],
+      "correctAnswer": "Library",
+      "correctOption": "B",
+      "explanation": "A 'library' is a place where books and other resources are stored for reading or borrowing."
+    },
+    {
+      "id": 89,
+      "topic": "One Word Substitution",
+      "difficulty": "Medium",
+      "question": "A person who can speak many languages is called a:",
+      "options": [
+        "Linguist",
+        "Polyglot",
+        "Orator",
+        "Translator"
+      ],
+      "correctAnswer": "Polyglot",
+      "correctOption": "B",
+      "explanation": "A 'polyglot' is a person who knows or uses several languages."
+    },
+    {
+      "id": 90,
+      "topic": "One Word Substitution",
+      "difficulty": "Medium",
+      "question": "A government by the people is called:",
+      "options": [
+        "Monarchy",
+        "Aristocracy",
+        "Democracy",
+        "Autocracy"
+      ],
+      "correctAnswer": "Democracy",
+      "correctOption": "C",
+      "explanation": "A 'democracy' is a system of government in which power ultimately rests with the people."
+    },
+    {
+      "id": 91,
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "question": "Arrange: A. He opened the laptop. B. He switched it on. C. He started working. D. He sat at his desk.",
+      "options": [
+        "D-A-B-C",
+        "A-D-B-C",
+        "D-B-A-C",
+        "B-A-D-C"
+      ],
+      "correctAnswer": "D-A-B-C",
+      "correctOption": "A",
+      "explanation": "The natural sequence is to sit at the desk, open the laptop, switch it on, and then start working: D-A-B-C."
+    },
+    {
+      "id": 92,
+      "topic": "Para Jumbles",
+      "difficulty": "Medium",
+      "question": "Arrange: A. Finally, she submitted the form. B. She filled in her details. C. She checked the information. D. She opened the application.",
+      "options": [
+        "D-B-C-A",
+        "B-D-C-A",
+        "D-C-B-A",
+        "A-B-C-D"
+      ],
+      "correctAnswer": "D-B-C-A",
+      "correctOption": "A",
+      "explanation": "The application must be opened before details are filled in, the information is checked, and the form is submitted: D-B-C-A."
+    },
+    {
+      "id": 93,
+      "topic": "Para Jumbles",
+      "difficulty": "Hard",
+      "question": "Arrange: A. Therefore, regular exercise is important. B. Exercise improves physical fitness. C. It also reduces stress. D. It can improve mental health.",
+      "options": [
+        "B-C-D-A",
+        "A-B-C-D",
+        "C-B-D-A",
+        "B-D-C-A"
+      ],
+      "correctAnswer": "B-C-D-A",
+      "correctOption": "A",
+      "explanation": "The paragraph moves from the general benefit of exercise to additional benefits, then concludes with the importance of exercise: B-C-D-A."
+    },
+    {
+      "id": 94,
+      "topic": "Para Jumbles",
+      "difficulty": "Hard",
+      "question": "Arrange: A. The roads became flooded. B. It rained continuously for several hours. C. Traffic was disrupted. D. People were advised to stay indoors.",
+      "options": [
+        "B-A-C-D",
+        "A-B-C-D",
+        "B-C-A-D",
+        "D-B-A-C"
+      ],
+      "correctAnswer": "B-A-C-D",
+      "correctOption": "A",
+      "explanation": "Continuous rain causes flooding, flooding disrupts traffic, and the disruption leads to advice to stay indoors: B-A-C-D."
+    },
+    {
+      "id": 95,
+      "topic": "Para Jumbles",
+      "difficulty": "Hard",
+      "question": "Arrange: A. The company identified the problem. B. Engineers developed a solution. C. The system was tested. D. The update was released.",
+      "options": [
+        "A-B-C-D",
+        "B-A-C-D",
+        "A-C-B-D",
+        "D-C-B-A"
+      ],
+      "correctAnswer": "A-B-C-D",
+      "correctOption": "A",
+      "explanation": "The logical process is identify the problem, develop a solution, test it, and release the update: A-B-C-D."
+    },
+    {
+      "id": 96,
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "question": "Passage: 'Remote work has increased flexibility for many employees. However, it also requires strong communication and time-management skills.' What is the main idea?",
+      "options": [
+        "Remote work eliminates communication.",
+        "Remote work offers flexibility but requires discipline.",
+        "Employees dislike remote work.",
+        "Time management is unnecessary."
+      ],
+      "correctAnswer": "Remote work offers flexibility but requires discipline.",
+      "correctOption": "B",
+      "explanation": "The passage presents both a benefit (flexibility) and a requirement (communication and time management) of remote work."
+    },
+    {
+      "id": 97,
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "question": "Passage: 'Trees absorb carbon dioxide and release oxygen. They also reduce soil erosion and provide habitats for wildlife.' Which benefit is NOT mentioned?",
+      "options": [
+        "Carbon absorption",
+        "Oxygen release",
+        "Reducing soil erosion",
+        "Producing electricity"
+      ],
+      "correctAnswer": "Producing electricity",
+      "correctOption": "D",
+      "explanation": "The passage mentions carbon absorption, oxygen release, and reducing soil erosion, but says nothing about producing electricity."
+    },
+    {
+      "id": 98,
+      "topic": "Reading Comprehension",
+      "difficulty": "Medium",
+      "question": "Passage: 'Online learning allows students to access educational material from anywhere. Its effectiveness, however, depends partly on learner motivation.' What does the passage suggest?",
+      "options": [
+        "Online learning is always ineffective.",
+        "Location is a barrier to online learning.",
+        "Motivation can affect online learning effectiveness.",
+        "Students cannot use online material."
+      ],
+      "correctAnswer": "Motivation can affect online learning effectiveness.",
+      "correctOption": "C",
+      "explanation": "The passage explicitly says that the effectiveness of online learning partly depends on learner motivation."
+    },
+    {
+      "id": 99,
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "question": "Passage: 'Automation can improve productivity by handling repetitive tasks. Yet organizations must retrain employees whose roles are changed by automation.' What is the key concern?",
+      "options": [
+        "Automation cannot improve productivity.",
+        "Retraining employees affected by automation.",
+        "Repetitive tasks are impossible to automate.",
+        "Organizations should avoid technology."
+      ],
+      "correctAnswer": "Retraining employees affected by automation.",
+      "correctOption": "B",
+      "explanation": "The passage says automation can improve productivity but highlights the need to retrain employees whose roles change."
+    },
+    {
+      "id": 100,
+      "topic": "Reading Comprehension",
+      "difficulty": "Hard",
+      "question": "Passage: 'A strong password is useful, but password security also depends on avoiding reuse across websites and enabling additional authentication where available.' Which practice is recommended?",
+      "options": [
+        "Reuse one password everywhere.",
+        "Disable additional authentication.",
+        "Avoid password reuse and enable additional authentication.",
+        "Use only short passwords."
+      ],
+      "correctAnswer": "Avoid password reuse and enable additional authentication.",
+      "correctOption": "C",
+      "explanation": "The passage recommends avoiding password reuse and enabling additional authentication as additional security measures."
+    }
+  ]
+}

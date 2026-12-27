@@ -1,8 +1,8 @@
 """
-Persistent Local LLM Service — TinyLlama-1.1B-Chat
+LLM Service — Google Gemini API (new google-genai SDK)
 
-Loads model ONCE at startup, keeps in GPU memory.
-Supports 4-bit quantization via bitsandbytes for RTX 4050.
+Replaces local PyTorch model with Gemini API calls.
+No GPU required, better quality, free tier available.
 """
 
 import json
@@ -10,8 +10,8 @@ import logging
 import re
 from typing import Optional
 
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, BitsAndBytesConfig
+from google import genai
+from google.genai import types
 
 from config.settings import settings
 
@@ -19,12 +19,10 @@ logger = logging.getLogger(__name__)
 
 
 class LLMService:
-    """Singleton LLM service. Load once, generate many."""
+    """Gemini-backed LLM service. No model loading needed."""
 
     def __init__(self):
-        self.model = None
-        self.tokenizer = None
-        self.device = settings.llm_device
+        self.client = None
         self._loaded = False
 
     @property
@@ -32,63 +30,25 @@ class LLMService:
         return self._loaded
 
     def load(self):
-        """Load model + tokenizer into GPU memory. Call once at startup."""
+        """Initialize Gemini client."""
         if self._loaded:
-            logger.info("Model already loaded, skipping.")
+            logger.info("Gemini client already initialized, skipping.")
             return
 
-        logger.info(f"Loading LLM: {settings.llm_model_name}")
-        logger.info(f"Device: {self.device} | Quantize: {settings.llm_quantize}")
+        if not settings.gemini_api_key:
+            raise RuntimeError("GEMINI_API_KEY not set in environment.")
 
-        # Tokenizer
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            settings.llm_model_name,
-            cache_dir=settings.llm_cache_dir,
-            trust_remote_code=True,
-        )
-        if self.tokenizer.pad_token is None:
-            self.tokenizer.pad_token = self.tokenizer.eos_token
-
-        # Quantization config
-        model_kwargs = {
-            "cache_dir": settings.llm_cache_dir,
-            "trust_remote_code": True,
-        }
-
-        if settings.llm_quantize:
-            model_kwargs["quantization_config"] = BitsAndBytesConfig(
-                load_in_4bit=True,
-                bnb_4bit_quant_type="nf4",
-                bnb_4bit_use_double_quant=True,
-                bnb_4bit_compute_dtype=torch.float16,
-            )
-            model_kwargs["device_map"] = "auto"
-        else:
-            model_kwargs["torch_dtype"] = torch.float16
-            model_kwargs["device_map"] = "auto"
-
-        self.model = AutoModelForCausalLM.from_pretrained(
-            settings.llm_model_name,
-            **model_kwargs,
-        )
-        self.model.eval()
-
+        logger.info(f"Initializing Gemini client with model: {settings.gemini_model}")
+        self.client = genai.Client(api_key=settings.gemini_api_key)
         self._loaded = True
-        vram = torch.cuda.memory_allocated() / 1024**2
-        logger.info(f"Model loaded. VRAM used: {vram:.0f}MB")
+        logger.info("Gemini client ready.")
 
     def unload(self):
-        """Free GPU memory."""
-        if self.model is not None:
-            del self.model
-            del self.tokenizer
-            self.model = None
-            self.tokenizer = None
-            self._loaded = False
-            torch.cuda.empty_cache()
-            logger.info("Model unloaded, VRAM freed.")
+        """Cleanup (no-op for API client)."""
+        self.client = None
+        self._loaded = False
+        logger.info("Gemini client released.")
 
-    @torch.inference_mode()
     def generate(
         self,
         prompt: str,
@@ -96,38 +56,28 @@ class LLMService:
         temperature: Optional[float] = None,
         top_p: Optional[float] = None,
     ) -> str:
-        """Generate text from prompt. Model must be loaded."""
+        """Generate text from prompt via Gemini API."""
         if not self._loaded:
             raise RuntimeError("LLM not loaded. Call load() first.")
 
-        max_tokens = max_new_tokens or settings.llm_max_new_tokens
-        temp = temperature or settings.llm_temperature
-        tp = top_p or settings.llm_top_p
+        max_tokens = max_new_tokens or settings.gemini_max_tokens
+        temp = temperature or settings.gemini_temperature
 
-        # TinyLlama chat format
-        formatted = self._format_chat(prompt)
-
-        inputs = self.tokenizer(
-            formatted,
-            return_tensors="pt",
-            truncation=True,
-            max_length=2048,
-        ).to(self.model.device)
-
-        outputs = self.model.generate(
-            **inputs,
-            max_new_tokens=max_tokens,
+        config = types.GenerateContentConfig(
+            max_output_tokens=max_tokens,
             temperature=temp,
-            top_p=tp,
-            repetition_penalty=settings.llm_repetition_penalty,
-            do_sample=temp > 0,
-            pad_token_id=self.tokenizer.pad_token_id,
         )
 
-        # Decode only new tokens (skip input)
-        new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
-        response = self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-        return response
+        try:
+            response = self.client.models.generate_content(
+                model=settings.gemini_model,
+                contents=prompt,
+                config=config,
+            )
+            return response.text.strip()
+        except Exception as e:
+            logger.error(f"Gemini generation failed: {e}")
+            raise
 
     def generate_json(
         self,
@@ -136,45 +86,84 @@ class LLMService:
         temperature: float = 0.1,
     ) -> dict:
         """
-        Generate and parse JSON output. Retries once with correction prompt on parse failure.
+        Generate and parse JSON output from Gemini.
+        Tries candidate models if rate-limited or model quota exceeded.
         """
-        prompt_formatted = self._format_chat(prompt, force_json=True)
-        inputs = self.tokenizer(prompt_formatted, return_tensors="pt", truncation=True, max_length=2048).to(self.model.device)
-        outputs = self.model.generate(**inputs, max_new_tokens=max_new_tokens or settings.llm_max_new_tokens, temperature=temperature, do_sample=temperature > 0, pad_token_id=self.tokenizer.pad_token_id)
-        new_tokens = outputs[0][inputs["input_ids"].shape[1]:]
-        raw = "{" + self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+        if not self._loaded:
+            raise RuntimeError("LLM not loaded. Call load() first.")
 
-        # Try to extract JSON from response
+        max_tokens = max_new_tokens or settings.gemini_max_tokens
+
+        config = types.GenerateContentConfig(
+            max_output_tokens=max_tokens,
+            temperature=temperature,
+            response_mime_type="application/json",
+        )
+
+        candidate_models = [
+            settings.gemini_model,
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-flash-latest",
+            "gemini-3.5-flash-lite",
+        ]
+        # Deduplicate preserving order
+        unique_models = []
+        for m in candidate_models:
+            if m and m not in unique_models:
+                unique_models.append(m)
+
+        raw = None
+        successful_model = None
+        last_error = None
+        for model_name in unique_models:
+            try:
+                logger.info(f"Attempting Gemini generation with model: {model_name}")
+                response = self.client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config,
+                )
+                if response and response.text:
+                    raw = response.text.strip()
+                    successful_model = model_name
+                    logger.info(f"Successfully generated response with model: {model_name}")
+                    break
+            except Exception as e:
+                logger.warning(f"Gemini generation with {model_name} failed: {e}")
+                last_error = e
+
+        if not raw:
+            logger.error(f"All candidate Gemini models failed. Last error: {last_error}")
+            raise last_error or RuntimeError("Gemini generation failed for all candidate models.")
+
+        # Try direct parse
         parsed = self._extract_json(raw)
         if parsed is not None:
             return parsed
 
-        # Retry with correction prompt
+        # Retry with correction prompt using the model that succeeded
         logger.warning("JSON parse failed on first attempt, retrying with correction.")
         correction = (
             f"Your previous response was not valid JSON. Here it is:\n{raw}\n\n"
             f"Please rewrite it as valid JSON only. No markdown, no explanation."
         )
-        correction_formatted = self._format_chat(correction, force_json=True)
-        inputs2 = self.tokenizer(correction_formatted, return_tensors="pt", truncation=True, max_length=2048).to(self.model.device)
-        outputs2 = self.model.generate(**inputs2, max_new_tokens=max_new_tokens or settings.llm_max_new_tokens, temperature=0.05, do_sample=True, pad_token_id=self.tokenizer.pad_token_id)
-        new_tokens2 = outputs2[0][inputs2["input_ids"].shape[1]:]
-        raw2 = "{" + self.tokenizer.decode(new_tokens2, skip_special_tokens=True).strip()
-        parsed2 = self._extract_json(raw2)
-
-        if parsed2 is not None:
-            return parsed2
+        try:
+            response2 = self.client.models.generate_content(
+                model=successful_model or unique_models[0],
+                contents=correction,
+                config=config,
+            )
+            raw2 = response2.text.strip()
+            parsed2 = self._extract_json(raw2)
+            if parsed2 is not None:
+                return parsed2
+        except Exception as e:
+            logger.error(f"Gemini retry failed: {e}")
 
         # Fallback: return raw text wrapped
         logger.error("JSON parse failed after retry. Returning raw text.")
         return {"raw_response": raw, "parse_error": True}
-
-    def _format_chat(self, user_message: str, force_json: bool = False) -> str:
-        """Format prompt for Qwen 2.5 (ChatML)."""
-        prompt = f"<|im_start|>user\n{user_message}<|im_end|>\n<|im_start|>assistant\n"
-        if force_json:
-            prompt += "{"
-        return prompt
 
     def _extract_json(self, text: str) -> Optional[dict]:
         """Try to extract JSON from LLM output. Handles markdown code blocks."""
@@ -200,17 +189,13 @@ class LLMService:
         return None
 
     def get_stats(self) -> dict:
-        """Return model stats for health endpoint."""
-        if not self._loaded:
-            return {"loaded": False}
-
+        """Return service stats for health endpoint."""
         return {
-            "loaded": True,
-            "model": settings.llm_model_name,
-            "quantized": settings.llm_quantize,
-            "device": str(self.model.device) if hasattr(self.model, 'device') else self.device,
-            "vram_mb": round(torch.cuda.memory_allocated() / 1024**2, 1),
-            "vram_total_mb": round(torch.cuda.get_device_properties(0).total_memory / 1024**2, 1),
+            "loaded": self._loaded,
+            "provider": "google-gemini",
+            "model": settings.gemini_model,
+            "sdk": "google-genai",
+            "type": "api",
         }
 
 

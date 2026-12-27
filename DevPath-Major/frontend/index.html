@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧩 DSA · Code Scramble — DevPath</title>
+  <meta name="description"
+    content="Learn Data Structures and Algorithms by solving code reordering puzzles. Drag and drop scrambled code blocks into the correct order." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="game-container">
+
+      <!-- Header -->
+      <h1 class="game-header">
+        <span class="header-icon"><i class="fas fa-code"></i></span>
+        DSA·BLOCKS
+
+      </h1>
+
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-bar-row">
+          <div class="search-wrapper">
+            <input type="text" id="searchInput" placeholder="🔍 Search by name or question ID..." autocomplete="off">
+            <div class="search-results" id="searchResults"></div>
+          </div>
+          <button class="btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+          <button class="btn" id="dailyBtn"><i class="fas fa-calendar-day"></i> Daily</button>
+        </div>
+        <div class="suggestions-row">
+          <div id="suggestionChips" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+          <div class="sheet-status" id="sheetStatus"><span class="spinner"></span> Loading sheet...</div>
+          <button class="btn btn-small" id="reloadSheetBtn"><i class="fas fa-sync-alt"></i> Reload</button>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="two-columns">
+
+        <!-- Problem Card -->
+        <div class="problem-card" id="problemPanel">
+          <div class="loading-indicator"><span class="spinner"></span> Loading problem...</div>
+        </div>
+
+        <!-- Puzzle Panel -->
+        <div class="puzzle-panel">
+          <div class="panel-header">
+            <h2><i class="fas fa-puzzle-piece"></i> Code blocks</h2>
+            <div class="score-badge" id="scoreDisplay">0% correct</div>
+          </div>
+
+          <!-- CODING AREA (target — TOP) -->
+          <div class="coding-area" id="codingArea">
+            <div class="zone-label"><i class="fas fa-file-code"></i> Coding Area — drop blocks here in order</div>
+            <ul class="block-list" id="codingList"></ul>
+            <div class="empty-state" id="codingEmptyState">
+              <i class="fas fa-arrow-up fa-2x"></i>
+              <p>Drag code blocks here from the scramble box below</p>
+            </div>
+          </div>
+
+          <!-- SCRAMBLE BOX (source — BOTTOM) -->
+          <div class="scramble-box" id="scrambleBox">
+            <div class="zone-label"><i class="fas fa-shuffle"></i> Scramble Box — scrambled blocks</div>
+            <ul class="block-list" id="scrambleList"></ul>
+          </div>
+
+          <div class="action-bar">
+            <button class="btn" id="checkOrderBtn"><i class="fas fa-check-double"></i> Check order</button>
+            <button class="btn btn-success" id="runTestBtn"><i class="fas fa-play"></i> Run test</button>
+            <button class="btn btn-warning" id="shuffleBtn"><i class="fas fa-shuffle"></i> Shuffle</button>
+            <button class="btn" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+          </div>
+          <div class="result-area">
+            <div>
+              <span style="color: #94a3b8;"><i class="fas fa-chart-line"></i> Accuracy</span>
+              <div class="percentage" id="percentageValue">0%</div>
+            </div>
+            <div class="test-feedback" id="testFeedback"><i class="far fa-circle"></i> Arrange & test</div>
+          </div>
+          <div class="footer-note"><i class="fas fa-arrows-up-down"></i> Drag to reorder · Blocks auto‑split from Java
+            solution</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-content">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🎉</div>
+        <h2>Build Succeeded!</h2>
+        <div class="modal-sub">REORDER_RESULT: PASS(1.0)</div>
+        <div class="modal-score-box">
+          <div class="label">Accuracy</div>
+          <div class="score" id="finalScore">100%</div>
+        </div>
+        <button class="btn-next" id="modalClose">Next Problem →</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

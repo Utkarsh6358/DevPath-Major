@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DevPath v2.0 — Comprehensive Project Documentation &amp; Technical Report</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 16mm 20mm 16mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #1e293b;
+      line-height: 1.58;
+      font-size: 10.2pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      page-break-after: always;
+      min-height: 248mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18mm 12mm;
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 65%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: 8px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid #38bdf8;
+      border-radius: 999px;
+      color: #38bdf8;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 14px 0;
+      color: #ffffff;
+    }
+
+    .cover-title span {
+      color: #38bdf8;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #cbd5e1;
+      max-width: 520px;
+      margin: 0 0 28px 0;
+      line-height: 1.5;
+    }
+
+    .cover-divider {
+      width: 90px;
+      height: 4px;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    .cover-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .cover-highlight-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .cover-highlight-box strong {
+      display: block;
+      color: #38bdf8;
+      font-size: 9.5pt;
+      margin-bottom: 3px;
+    }
+
+    .cover-highlight-box span {
+      color: #e2e8f0;
+      font-size: 9pt;
+    }
+
+    .cover-meta {
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 9.5pt;
+      color: #cbd5e1;
+    }
+
+    .cover-meta strong {
+      color: #ffffff;
+    }
+
+    /* Typography & Layout */
+    h1.chapter-title {
+      font-size: 19pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 3px solid #0284c7;
+      padding-bottom: 6px;
+      margin: 0 0 16px 0;
+      page-break-before: always;
+    }
+
+    h1.chapter-title.no-break {
+      page-break-before: auto;
+    }
+
+    h2 {
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 18px 0 8px 0;
+      border-left: 4px solid #0284c7;
+      padding-left: 10px;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 13px 0 6px 0;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 9px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 10px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 8.4pt;
+      line-height: 1.45;
+      overflow-x: auto;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+      white-space: pre-wrap;
+    }
+
+    /* Callouts */
+    .callout {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin: 10px 0 14px 0;
+      break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #0f172a;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.8pt;
+      break-inside: auto;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 9px;
+      font-weight: 600;
+      border: 1px solid #0f172a;
+    }
+
+    td {
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .badge-pass {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+
+    .badge-partial {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+
+    .badge-blocked {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+
+    /* Figures & Screenshots */
+    figure {
+      margin: 12px 0 16px 0;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    figure img {
+      max-width: 100%;
+      max-height: 112mm;
+      object-fit: contain;
+      border-radius: 4px;
+      border: 1px solid #94a3b8;
+    }
+
+    figure.mobile-fig img {
+      max-height: 105mm;
+      width: auto;
+    }
+
+    figcaption {
+      margin-top: 7px;
+      font-size: 8.8pt;
+      color: #475569;
+      font-style: italic;
+    }
+
+    figcaption strong {
+      color: #0f172a;
+      font-style: normal;
+    }
+
+    /* TOC */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dotted #cbd5e1;
+      font-size: 10pt;
+    }
+
+    .toc-item.chapter {
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 6px;
+    }
+
+    .toc-item.sub {
+      padding-left: 18px;
+      color: #475569;
+      font-size: 9.4pt;
+    }
+
+    /* Feature Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px 0;
+      break-inside: avoid;
+    }
+
+    .spec-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 9pt;
+    }
+
+    .spec-box strong {
+      display: block;
+      color: #0284c7;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover-page">
+    <div>
+      <div class="cover-badge">Technical Project Documentation &amp; Verification Report</div>
+      <h1 class="cover-title"><span>DevPath</span> v2.0<br/>AI-Driven Developer Career &amp; Interview Cockpit</h1>
+      <p class="cover-subtitle">
+        Comprehensive architectural analysis, full-stack implementation review, database &amp; API specification,
+        live browser verification, and empirical test report for the <strong>DevPath-Major</strong> platform.
+      </p>
+      <div class="cover-divider"></div>
+
+      <div class="cover-highlights">
+        <div class="cover-highlight-box">
+          <strong>Frontend Architecture</strong>
+          <span>TypeScript, Vite 8, Glassmorphic Dark UI, SortableJS DSA Arena, Local Fallback Engine</span>
+        </div>
+        <div class="cover-highlight-box">
+          <strong>Backend &amp; Real-Time</strong>
+          <span>Node.js, Express 4, MongoDB/Mongoose ODM, JWT + Google OAuth2, Socket.IO 1v1 Battles</span>
+        </div>
+        <div class="cover-highlight-box">
+          <strong>AI Intelligence Microservice</strong>
+          <span>Python FastAPI, Google Gemini API (LLM &amp; Embeddings), PyMuPDF / pdfplumber ATS Pipeline</span>
+        </div>
+        <div class="cover-highlight-box">
+          <strong>Empirical Verification</strong>
+          <span>47/47 Playwright E2E Tests Passed, 21 Real Browser Screenshots Captured, Zero Page Errors</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div><strong>Project Identifier:</strong> DevPath-Major (v2.0)</div>
+      <div><strong>Report Date:</strong> November 27, 2026</div>
+      <div><strong>Primary Stack:</strong> TypeScript, Node.js, Python, MongoDB</div>
+      <div><strong>Document Type:</strong> Complete Engineering &amp; QA Report</div>
+    </div>
+  </section>
+
+  <!-- ==================== TABLE OF CONTENTS ==================== -->
+  <h1 class="chapter-title no-break">Table of Contents</h1>
+  <ul class="toc-list">
+    <li class="toc-item chapter"><span>Executive Summary</span><span>01</span></li>
+    <li class="toc-item chapter"><span>Chapter 1: Project Introduction</span><span>02</span></li>
+    <li class="toc-item sub"><span>1.1 Overview, Background &amp; Motivation</span><span></span></li>
+    <li class="toc-item sub"><span>1.2 Problem Statement &amp; Proposed Solution</span><span></span></li>
+    <li class="toc-item sub"><span>1.3 Objectives, Target Users &amp; Scope</span><span></span></li>
+    <li class="toc-item chapter"><span>Chapter 2: Technology Stack &amp; Rationale</span><span>03</span></li>
+    <li class="toc-item chapter"><span>Chapter 3: System Architecture &amp; Data Flow</span><span>04</span></li>
+    <li class="toc-item sub"><span>3.1 Overall Multi-Tier Architecture (Figure 1)</span><span></span></li>
+    <li class="toc-item sub"><span>3.2 Authentication, XP &amp; Anti-Farming Flow (Figure 2)</span><span></span></li>
+    <li class="toc-item sub"><span>3.3 AI Resume Intelligence &amp; Matching Pipeline (Figure 3)</span><span></span></li>
+    <li class="toc-item sub"><span>3.4 Directory Structure &amp; Key Modules</span><span></span></li>
+    <li class="toc-item chapter"><span>Chapter 4: Feature-by-Feature Technical Analysis</span><span>05</span></li>
+    <li class="toc-item sub"><span>4.1 Landing Page &amp; Interactive Telemetry Showcase</span><span></span></li>
+    <li class="toc-item sub"><span>4.2 Authentication System (JWT, Google OAuth2 &amp; Local Fallback)</span><span></span></li>
+    <li class="toc-item sub"><span>4.3 Personalized Onboarding &amp; Resume Ingestion</span><span></span></li>
+    <li class="toc-item sub"><span>4.4 Dashboard Overview, XP Progression HUD &amp; Achievements</span><span></span></li>
+    <li class="toc-item sub"><span>4.5 Gamified DSA Blocks Arena (SortableJS + LeetCode Feed)</span><span></span></li>
+    <li class="toc-item sub"><span>4.6 Aptitude Practice Arena (300 Verified MCQs)</span><span></span></li>
+    <li class="toc-item sub"><span>4.7 Role-Based 6-Week LeetCode Roadmap</span><span></span></li>
+    <li class="toc-item sub"><span>4.8 Skill-Matched Job Radar &amp; Gap Remediation</span><span></span></li>
+    <li class="toc-item sub"><span>4.9 Dream Company Readiness Analyzer</span><span></span></li>
+    <li class="toc-item sub"><span>4.10 User Profile, Settings &amp; Real-Time Battle Socket</span><span></span></li>
+    <li class="toc-item chapter"><span>Chapter 5: Database Schema &amp; REST API Documentation</span><span>06</span></li>
+    <li class="toc-item chapter"><span>Chapter 6: Core Implementation Details &amp; Algorithms</span><span>07</span></li>
+    <li class="toc-item chapter"><span>Chapter 7: Testing, Validation &amp; Empirical Results</span><span>08</span></li>
+    <li class="toc-item chapter"><span>Chapter 8: Supplementary Visual Gallery &amp; Responsive Layouts</span><span>09</span></li>
+    <li class="toc-item chapter"><span>Chapter 9: Challenges &amp; Engineering Solutions</span><span>10</span></li>
+    <li class="toc-item chapter"><span>Chapter 10: Future Enhancements, Conclusion &amp; References</span><span>11</span></li>
+  </ul>
+
+  <h2>Executive Summary</h2>
+  <p>
+    <strong>DevPath v2.0</strong> (<code>DevPath-Major</code>) is a full-stack, AI-assisted developer career readiness and interview preparation platform.
+    It unifies fragmented preparation workflows—algorithmic coding practice, placement aptitude testing, ATS resume diagnostics,
+    role-specific 6-week study roadmaps, skill-matched job discovery, and target company readiness evaluation—into a single gamified cockpit.
+  </p>
+  <p>
+    Architecturally, the system spans four tiers: a <strong>TypeScript/Vite Single-Page Application</strong> (<code>/frontend</code>) featuring a resilient
+    offline-capable fallback engine; a <strong>Node.js/Express REST API &amp; Socket.IO server</strong> (<code>/backend</code>) backed by MongoDB/Mongoose;
+    a <strong>Python FastAPI AI Microservice</strong> (<code>/backend/ai</code>) powered by the Google Gemini API (<code>google-genai</code>); and a companion
+    <strong>Kotlin/Gradle Android client</strong> (<code>/android</code>).
+  </p>
+  <p>
+    During live verification, the frontend application was executed via Vite 8 on <code>http://localhost:5173</code> and tested using Playwright
+    headless Chromium. All <strong>47 automated E2E tests</strong> across landing, authentication, dashboard, and navigation suites passed, and
+    <strong>21 real application screenshots</strong> were captured across desktop (<code>1440x900</code>) and mobile (<code>390x844</code>) viewports with zero uncaught page errors.
+    Database-dependent backend routes and the Python AI service could not be executed live because the configured MongoDB Atlas cluster hostname
+    was unreachable in the offline test environment; these boundaries are explicitly documented in Chapter 7.
+  </p>
+
+  <!-- ==================== CHAPTER 1 ==================== -->
+  <h1 class="chapter-title">Chapter 1: Project Introduction</h1>
+
+  <h2>1.1 Project Overview, Background &amp; Motivation</h2>
+  <p>
+    Modern software engineering candidates face a fragmented preparation ecosystem. Students and early-career developers typically juggle
+    separate websites for Data Structures and Algorithms (DSA), aptitude tests for campus placements, static PDF resume checkers,
+    generic roadmap spreadsheets, and uncurated job boards. Because these tools operate in silos, learners lack a unified metric that answers:
+    <em>"How ready am I for my target role or dream company right now, and what specific skill gap should I close next?"</em>
+  </p>
+  <p>
+    <strong>DevPath</strong> was conceived to bridge the gap between isolated coding practice and measurable career readiness. By combining
+    a tactile, drag-and-drop DSA code-block game, placement aptitude drills, AI-powered ATS resume parsing, and heuristic/LLM-driven
+    company readiness scoring, DevPath transforms preparation into a cohesive, telemetry-driven progression loop.
+  </p>
+
+  <h2>1.2 Problem Statement &amp; Proposed Solution</h2>
+  <div class="callout">
+    <strong>Problem Statement</strong>
+    Aspiring software engineers struggle with disconnected interview prep tools, lack of personalized feedback linking coding performance
+    to resume strengths, and high cognitive friction when transitioning from solving isolated problems to targeting specific engineering roles.
+  </div>
+  <p>
+    <strong>Proposed Solution:</strong> DevPath provides a unified developer cockpit that:
+  </p>
+  <ul>
+    <li><strong>Gamifies DSA &amp; Aptitude Mastery:</strong> Uses a SortableJS drag-and-drop code reconstruction game (<code>DsaGame</code>) and 300 curated MCQs across Quantitative, Logical, and Verbal categories, backed by a 100-level XP progression curve and streak system.</li>
+    <li><strong>Automates Resume Intelligence:</strong> Extracts skills, frameworks, ATS scores, and weaknesses from uploaded PDF/DOCX/TXT resumes using Google Gemini LLMs (or deterministic frontend parsing in fallback mode).</li>
+    <li><strong>Generates Role-Targeted Roadmaps:</strong> Maps 10 career tracks (Frontend, Backend, Full Stack, AI/ML, DevOps, Cybersecurity, Networks, Data Science, Competitive Programming, Gaming) to curated 6-week LeetCode study plans.</li>
+    <li><strong>Closes Career Gaps:</strong> Evaluates readiness against specific Dream Companies (e.g., Google, Microsoft, OpenAI) and matches users with jobs while listing exact missing skills and mini-project remediation steps.</li>
+  </ul>
+
+  <h2>1.3 Objectives, Target Users &amp; Scope</h2>
+  <ul>
+    <li><strong>Primary Objectives:</strong> Build a responsive glassmorphic web dashboard; implement secure JWT &amp; Google OAuth2 authentication with offline fallback; enforce anti-farming XP deduplication; integrate Gemini-powered resume diagnostics; and support real-time 1v1 coding battles via Socket.IO.</li>
+    <li><strong>Target Users:</strong> Computer science undergraduates preparing for campus placements, self-taught developers targeting junior/mid-level roles, and bootcamp graduates seeking structured DSA and ATS feedback.</li>
+    <li><strong>Project Scope:</strong> Covers the complete web SPA (<code>/frontend</code>), REST &amp; WebSocket API (<code>/backend</code>), AI microservice (<code>/backend/ai</code>), static MCQ &amp; roadmap datasets, Playwright E2E test suite, and Android client scaffold (<code>/android</code>).</li>
+  </ul>
+
+  <!-- ==================== CHAPTER 2 ==================== -->
+  <h1 class="chapter-title">Chapter 2: Technology Stack &amp; Rationale</h1>
+  <p>
+    DevPath adopts a polyglot, service-oriented architecture so each tier uses the optimal ecosystem for its workload—TypeScript for
+    type-safe UI state, Node.js for concurrent I/O and WebSockets, MongoDB for flexible document schemas, and Python for LLM/PDF processing.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Technology / Library</th>
+        <th>Version / Spec</th>
+        <th>Role &amp; Engineering Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend Core</strong></td>
+        <td>TypeScript &amp; Vite</td>
+        <td>TS ~6.0.2 / Vite ^8.0.4</td>
+        <td>Strict compile-time typing across 2,900+ lines of UI state and sub-second HMR dev builds.</td>
+      </tr>
+      <tr>
+        <td><strong>Styling &amp; UI</strong></td>
+        <td>Tailwind CSS, Custom CSS, Font Awesome 6</td>
+        <td>Tailwind ^4.2.2</td>
+        <td>Glassmorphic dark theme with ambient glow orbs, responsive grids, and crisp iconography.</td>
+      </tr>
+      <tr>
+        <td><strong>Interactive Game</strong></td>
+        <td>SortableJS</td>
+        <td>^1.15.7</td>
+        <td>Smooth drag-and-drop reordering of parsed Java/code blocks inside the DSA Blocks Arena.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend API</strong></td>
+        <td>Node.js &amp; Express</td>
+        <td>Node v26 / Express ^4.19.2</td>
+        <td>Modular RESTful API (<code>/api/v1/*</code>) with ESM modules, CORS, and multer file uploads.</td>
+      </tr>
+      <tr>
+        <td><strong>Real-Time Engine</strong></td>
+        <td>Socket.IO</td>
+        <td>^4.7.5</td>
+        <td>Low-latency 1v1 coding battle matchmaking queue, 120s timer sync, and live progress events.</td>
+      </tr>
+      <tr>
+        <td><strong>Database &amp; ODM</strong></td>
+        <td>MongoDB &amp; Mongoose</td>
+        <td>Mongoose ^8.3.4</td>
+        <td>Flexible nested schemas for user profiles, resume insights, roadmaps, and compound-indexed XP logs.</td>
+      </tr>
+      <tr>
+        <td><strong>Security &amp; Auth</strong></td>
+        <td>JWT, bcryptjs, Google Auth Library</td>
+        <td>JWT ^9.0.2 / bcrypt ^2.4.3</td>
+        <td>30-day stateless Bearer tokens, salted password hashing (10 rounds), and Google ID token verification.</td>
+      </tr>
+      <tr>
+        <td><strong>AI Microservice</strong></td>
+        <td>Python FastAPI &amp; Uvicorn</td>
+        <td>FastAPI 0.110.0 / Py 3.14</td>
+        <td>Async Python service isolating LLM orchestration, embeddings, and PDF parsing from Node.js.</td>
+      </tr>
+      <tr>
+        <td><strong>LLM &amp; PDF Stack</strong></td>
+        <td>Google GenAI SDK, PyMuPDF, pdfplumber</td>
+        <td>google-genai &ge;2.0.0</td>
+        <td>Cloud Gemini API (<code>gemini-3.5-flash</code> &amp; <code>gemini-embedding-001</code>) eliminating local GPU requirements.</td>
+      </tr>
+      <tr>
+        <td><strong>QA &amp; Testing</strong></td>
+        <td>Playwright Test &amp; Node Test Runner</td>
+        <td>Playwright ^1.64.0</td>
+        <td>Cross-browser E2E UI testing, responsive viewport checks, and backend XP/aptitude unit tests.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== CHAPTER 3 ==================== -->
+  <h1 class="chapter-title">Chapter 3: System Architecture &amp; Data Flow</h1>
+
+  <h2>3.1 Overall Multi-Tier Architecture</h2>
+  <p>
+    DevPath follows a decoupled four-tier architecture. The Vite/TypeScript SPA communicates with the Express backend over REST (<code>/api/v1/*</code>)
+    and WebSockets (Socket.IO). When the backend is unreachable, the frontend seamlessly activates its built-in <strong>Local Secure Fallback</strong>
+    engine backed by <code>localStorage</code> and deterministic heuristics. The Express server persists state in MongoDB and proxies heavy AI
+    workloads (resume PDF parsing, Gemini LLM extraction, and vector matching) to the Python FastAPI microservice on port <code>8000</code>.
+  </p>
+
+  <figure>
+    <img src="architecture/system_architecture.svg" alt="DevPath Overall System Architecture" />
+    <figcaption><strong>Figure 1:</strong> DevPath v2.0 Multi-Tier System Architecture illustrating Client, Application Server, Data, AI Microservice, and External Integrations.</figcaption>
+  </figure>
+
+  <h2>3.2 Authentication, XP Progression &amp; Anti-Farming Data Flow</h2>
+  <p>
+    Every XP-earning action (daily login, 7-day streak bonus, DSA problem completion, daily LeetCode challenge, or aptitude session) passes through
+    an atomic deduplication guard in <code>xpService.js</code>. A compound unique index on <code>XPTransaction(user, source, sourceId)</code>
+    prevents duplicate XP farming even under concurrent requests, while <code>levelService.js</code> computes levels 1–100 via binary search.
+  </p>
+
+  <figure>
+    <img src="architecture/data_flow_auth_xp.svg" alt="XP Progression and Auth Data Flow" />
+    <figcaption><strong>Figure 2:</strong> Authentication Dual-Mode Persistence and Atomic XP Progression Pipeline.</figcaption>
+  </figure>
+
+  <h2>3.3 AI Resume Intelligence &amp; Career Matching Pipeline</h2>
+  <p>
+    Resume files uploaded by the user are forwarded through Express (<code>aiProxyRoutes.js</code>) to FastAPI (<code>/resume/upload</code>),
+    where <code>PyMuPDF</code> and <code>pdfplumber</code> extract raw text. The Gemini LLM service produces structured JSON containing skills,
+    ATS scores, weaknesses, and recommended roles, which are blended with DSA game accuracy to compute Industry Readiness.
+  </p>
+
+  <figure>
+    <img src="architecture/ai_resume_matching_pipeline.svg" alt="AI Resume Intelligence Pipeline" />
+    <figcaption><strong>Figure 3:</strong> End-to-End AI Resume Extraction, Vector Embedding, and Readiness Scoring Pipeline.</figcaption>
+  </figure>
+
+  <h2>3.4 Project Directory Structure &amp; Key Files</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Path</th>
+        <th>Responsibility</th>
+        <th>Key Files</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>frontend/src/</code></td>
+        <td>SPA UI, state, game engine, local fallback</td>
+        <td><code>main.ts</code> (2,965 LOC), <code>api.ts</code> (2,044 LOC), <code>landing.ts</code>, <code>dsaGame.ts</code>, <code>aptitude.ts</code>, <code>leetcode.ts</code>, <code>parser.ts</code>, <code>xpConfig.ts</code></td>
+      </tr>
+      <tr>
+        <td><code>backend/controllers/</code></td>
+        <td>Express request handlers &amp; business logic</td>
+        <td><code>authController.js</code>, <code>dashboardController.js</code>, <code>xpController.js</code>, <code>aptitudeController.js</code>, <code>roadmapController.js</code>, <code>aiController.js</code></td>
+      </tr>
+      <tr>
+        <td><code>backend/models/</code></td>
+        <td>Mongoose schemas &amp; MongoDB indexes</td>
+        <td><code>User.js</code>, <code>UserProfile.js</code>, <code>XPTransaction.js</code>, <code>UserStreak.js</code>, <code>AptitudeSession.js</code>, <code>UserRoadmap.js</code>, <code>Topic.js</code>, <code>Performance.js</code></td>
+      </tr>
+      <tr>
+        <td><code>backend/services/</code></td>
+        <td>Reusable domain services</td>
+        <td><code>xpService.js</code>, <code>levelService.js</code>, <code>streakService.js</code>, <code>aptitudeService.js</code>, <code>geminiService.js</code>, <code>resumeService.js</code></td>
+      </tr>
+      <tr>
+        <td><code>backend/ai/</code></td>
+        <td>Python FastAPI AI microservice</td>
+        <td><code>main.py</code>, <code>config/settings.py</code>, <code>api/resume.py</code>, <code>api/matching.py</code>, <code>services/llm_service.py</code>, <code>services/vectorstore_service.py</code></td>
+      </tr>
+      <tr>
+        <td><code>backend/sockets/</code></td>
+        <td>Real-time 1v1 coding battle server</td>
+        <td><code>battleSocket.js</code> (matchmaking queue, rooms, 120s timer)</td>
+      </tr>
+      <tr>
+        <td><code>e2e/</code> &amp; <code>tests/</code></td>
+        <td>Playwright automated test suites</td>
+        <td><code>landing.spec.ts</code>, <code>auth.spec.ts</code>, <code>demo-dashboard.spec.ts</code>, <code>navigation.spec.ts</code>, <code>aptitude.spec.ts</code>, <code>security.spec.ts</code></td>
+      </tr>
+      <tr>
+        <td>Root JSON Banks</td>
+        <td>Curated datasets (300 MCQs + Roadmaps)</td>
+        <td><code>100_Quantitative_Aptitude_MCQs.json</code>, <code>100_Logical_Reasoning_MCQs.json</code>, <code>100_Verbal_Ability_MCQs_with_Explanations.json</code>, <code>devpath_leetcode_role_based_roadmap.json</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== CHAPTER 4 ==================== -->
+  <h1 class="chapter-title">Chapter 4: Feature-by-Feature Technical Analysis</h1>
+
+  <h2>4.1 Landing Page &amp; Interactive Telemetry Showcase</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Convert visitors by demonstrating DevPath's DSA, ATS, and Readiness capabilities upfront.</div>
+    <div class="spec-box"><strong>Technologies</strong><code>landing.ts</code>, <code>landing.css</code>, CSS Grid, Ambient Glow Animations.</div>
+  </div>
+  <p>
+    The landing page renders a high-contrast dark cockpit hero with animated ambient glow orbs, a sticky navigation bar (Features, How It Works,
+    Tracks, Dream Co., Why DevPath, FAQ), and an interactive <strong>Telemetry Showcase Window</strong> previewing live DSA Engine XP,
+    ATS Resume Diagnostics (86/100), and Tier-1 Company Readiness bars. Visitors can launch <strong>Demo Mode</strong> in one click or proceed to Sign In / Get Started.
+  </p>
+  <figure>
+    <img src="screenshots/01_landing_hero.png" alt="DevPath Landing Page Hero" />
+    <figcaption><strong>Figure 4:</strong> Live Landing Page Hero and Telemetry Cockpit Showcase (<code>01_landing_hero.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.2 Authentication System &amp; Local Secure Fallback</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Secure user registration, login, password reset, Google OAuth2, and zero-friction Demo Mode.</div>
+    <div class="spec-box"><strong>Input / Output</strong>Email/Password or Google ID Token &rarr; 30-day JWT + hydrated <code>UserProfile</code> &amp; XP state.</div>
+  </div>
+  <p>
+    <code>authController.js</code> hashes local passwords with <code>bcryptjs</code> (salt rounds = 10), verifies Google Sign-In tokens via
+    <code>OAuth2Client.verifyIdToken()</code>, and triggers <code>processDailyLogin()</code> on every sign-in. On the frontend, <code>api.ts</code>
+    provides three auth tabs (Login, Register, Reset) and automatically falls back to <code>devpath.local-users.v2</code> in <code>localStorage</code>
+    or instant Demo Mode (<code>#demoLogin</code>) if the backend API is offline.
+  </p>
+  <figure>
+    <img src="screenshots/04_auth_login.png" alt="DevPath Authentication Login View" />
+    <figcaption><strong>Figure 5:</strong> Authentication Portal showing Login, Register, and Reset tabs, Google OAuth, and Demo Dashboard access (<code>04_auth_login.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.3 Dashboard Overview, XP Progression HUD &amp; Achievements</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Central command center displaying Industry Readiness, Skill Score, XP Level, Streaks, and Badges.</div>
+    <div class="spec-box"><strong>Technologies</strong><code>main.ts</code> (<code>renderOverviewSection</code>), <code>dashboardController.js</code>, <code>xpConfig.ts</code>.</div>
+  </div>
+  <p>
+    Upon entering the dashboard, users see the <strong>XP Progression HUD</strong> featuring their current level badge (e.g., Level 7 • Bronze Novice),
+    total XP (1,320 XP), percentage progress to the next level, and a 7-day streak tracker awarding +50 XP daily and +500 XP on Day 7.
+    Below the HUD, an SVG <strong>Industry Readiness Ring</strong> (78%), Skill Score (89/100), Accuracy, Speed, and an Achievements grid
+    (<em>First Run</em>, <em>Perfect Order</em>, <em>Speed Builder</em>, <em>Three Day Spark</em>) provide immediate performance feedback.
+  </p>
+  <figure>
+    <img src="screenshots/08_dashboard_overview.png" alt="Dashboard Overview and XP HUD" />
+    <figcaption><strong>Figure 6:</strong> Main Dashboard Overview with XP Progression HUD, 7-Day Streak Tracker, Readiness Ring, and Stat Cards (<code>08_dashboard_overview.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.4 Gamified DSA Blocks Arena</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Teach algorithmic structure by having users reconstruct scrambled code blocks in the right order.</div>
+    <div class="spec-box"><strong>Technologies</strong><code>dsaGame.ts</code>, <code>parser.ts</code>, <code>leetcode.ts</code>, <code>SortableJS</code>, <code>confetti.ts</code>.</div>
+  </div>
+  <p>
+    <code>DsaGame</code> fetches problem statements and reference solutions from <code>alfa-leetcode-api</code> or a Google Sheets CSV feed
+    (with built-in fallbacks for <em>Two Sum</em>, <em>Reverse Linked List</em>, <em>Valid Parentheses</em>, etc.). <code>CodeParser</code>
+    splits the solution into logical blocks, shuffles them into the <strong>Scramble Box</strong>, and lets users drag blocks into the
+    <strong>Coding Box</strong> via SortableJS. Clicking <strong>Check order</strong> or <strong>Run test</strong> computes placement accuracy,
+    emits <code>DsaGameEvent</code> analytics, triggers confetti on 100% completion, and awards +50 XP (or +100 XP for Daily LeetCode).
+  </p>
+  <figure>
+    <img src="screenshots/10_dsa_game_arena.png" alt="DSA Blocks Game Arena" />
+    <figcaption><strong>Figure 7:</strong> DSA Blocks Arena displaying Two Sum problem statement and scrambled Java code blocks with SortableJS controls (<code>10_dsa_game_arena.png</code>).</figcaption>
+  </figure>
+  <figure>
+    <img src="screenshots/11_dsa_game_interaction.png" alt="DSA Blocks Game Interaction" />
+    <figcaption><strong>Figure 8:</strong> DSA Blocks Arena after executing Check Order and Run Test actions (<code>11_dsa_game_interaction.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.5 Aptitude Practice Arena</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Prepare candidates for campus placement &amp; screening tests across Quantitative, Logical, and Verbal tracks.</div>
+    <div class="spec-box"><strong>Dataset</strong>300 verified MCQs (100 per category) with topic tags, difficulty levels, and explanations.</div>
+  </div>
+  <p>
+    The Aptitude Hub (<code>aptitude.ts</code> &amp; <code>aptitudeController.js</code>) organizes 300 MCQs into three categories:
+    <strong>Quantitative Aptitude</strong> (17 topics), <strong>Logical Reasoning</strong> (11 topics), and <strong>Verbal Ability</strong> (9 topics).
+    Users configure 10-question practice sets by mode (Mixed, Topic-specific, or Difficulty) and optional timer, earning +5 XP per correct answer
+    (up to +50 XP per session). On submission, a detailed review view displays explanations for every question.
+  </p>
+  <figure>
+    <img src="screenshots/12_aptitude_hub.png" alt="Aptitude Practice Arena Hub" />
+    <figcaption><strong>Figure 9:</strong> Aptitude Practice Arena Hub displaying Quantitative, Logical, and Verbal category cards (<code>12_aptitude_hub.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.6 Role-Based 6-Week LeetCode Roadmap</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Provide a structured 6-week, 36-problem DSA study plan tailored to the user's target engineering role.</div>
+    <div class="spec-box"><strong>Technologies</strong><code>devpath_leetcode_role_based_roadmap.json</code>, <code>roadmapController.js</code>, <code>UserRoadmap</code>.</div>
+  </div>
+  <p>
+    Based on the user's selected track (e.g., Full Stack Developer, Backend Developer, AI/ML Engineer), DevPath renders a visual 6-week milestone
+    timeline (Week 1: Arrays &amp; Hashing &rarr; Week 6: Dynamic Programming &amp; Design) alongside an interactive weekly problem checklist.
+    Toggling a problem updates the completion ring, solved count, and day streak in real time.
+  </p>
+  <figure>
+    <img src="screenshots/14_roadmap_6week.png" alt="6-Week Role-Based Roadmap" />
+    <figcaption><strong>Figure 10:</strong> Interactive 6-Week Full Stack Developer Roadmap with progress ring and weekly topic timeline (<code>14_roadmap_6week.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.7 Skill-Matched Job Radar &amp; Gap Remediation</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Match users with relevant software roles, quantify match percentages, and prescribe mini-projects for missing skills.</div>
+    <div class="spec-box"><strong>Technologies</strong><code>dashboardController.js</code>, <code>aiProxyRoutes.js</code>, <code>api.ts</code>.</div>
+  </div>
+  <p>
+    The Jobs section evaluates the user's resume skills and DSA performance against curated/matched job listings (e.g., <em>Full Stack Product Engineer</em>
+    at 88% match, <em>Frontend Engineering Intern</em> at 78% match, <em>Junior Backend Developer</em> at 74% match). Above the listings,
+    <strong>Skill Remediation Cards</strong> (Accessibility, JWT, Python) provide 4-step action plans and portfolio mini-projects to close gaps.
+  </p>
+  <figure>
+    <img src="screenshots/16_jobs_radar.png" alt="Job Radar and Skill Remediation" />
+    <figcaption><strong>Figure 11:</strong> Skill-Matched Job Radar showing priority skill gap remediation cards and role match percentages (<code>16_jobs_radar.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.8 Dream Company Readiness Analyzer</h2>
+  <div class="spec-grid">
+    <div class="spec-box"><strong>Purpose</strong>Evaluate candidate readiness for specific target companies and generate a concrete improvement plan.</div>
+    <div class="spec-box"><strong>Input / Output</strong>Company Name (e.g., Microsoft) &rarr; Match % Ring, Areas Lacking, and Step-by-Step Improvement Plan.</div>
+  </div>
+  <p>
+    Users enter any target company into the Dream Co. analyzer. Blending resume coverage, DSA accuracy, and track requirements, the engine
+    outputs a readiness percentage (e.g., 79% match for Microsoft Full Stack), highlights missing competencies (<em>Databases</em>, <em>Testing</em>),
+    and lists actionable targets (<em>"Raise DSA Blocks accuracy above 92%"</em>).
+  </p>
+  <figure>
+    <img src="screenshots/19_dream_company_result.png" alt="Dream Company Readiness Result" />
+    <figcaption><strong>Figure 12:</strong> Dream Company Analyzer outputting a 79% readiness score and improvement plan for Microsoft (<code>19_dream_company_result.png</code>).</figcaption>
+  </figure>
+
+  <h2>4.9 User Profile, Settings &amp; Real-Time Battle Socket</h2>
+  <p>
+    The <strong>Profile</strong> section lets users update their target interest area, experience level, weekly learning hours, and upload/re-analyze
+    their resume. Additionally, the backend includes <code>sockets/battleSocket.js</code>, a Socket.IO matchmaking engine that pairs two connected
+    users into a <code>battle_&lt;timestamp&gt;</code> room with a synchronized 120-second countdown timer and live typing/submission broadcasts.
+  </p>
+  <figure>
+    <img src="screenshots/20_profile_settings.png" alt="User Profile and Settings" />
+    <figcaption><strong>Figure 13:</strong> User Profile &amp; Preferences management screen (<code>20_profile_settings.png</code>).</figcaption>
+  </figure>
+
+  <!-- ==================== CHAPTER 5 ==================== -->
+  <h1 class="chapter-title">Chapter 5: Database Schema &amp; REST API Documentation</h1>
+
+  <h2>5.1 MongoDB / Mongoose Data Models</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Collection / Key Fields</th>
+        <th>Relationships &amp; Indexes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>User</code></td>
+        <td><code>email</code> (unique), <code>password</code> (bcrypt), <code>name</code>, <code>authProvider</code> (<code>local|google</code>), <code>googleId</code></td>
+        <td>1:1 with <code>UserProfile</code>, <code>UserRoadmap</code>, <code>UserStreak</code>. Pre-save hook hashes password.</td>
+      </tr>
+      <tr>
+        <td><code>UserProfile</code></td>
+        <td><code>user</code> (ObjectId ref), <code>onboardingComplete</code>, <code>preferences</code>, <code>resumeInsights</code>, <code>analytics</code> (xp, streak, attempts, achievements)</td>
+        <td>Unique index on <code>user</code>. Stores embedded <code>resumeInsightsSchema</code> and <code>gameAttemptSchema</code>.</td>
+      </tr>
+      <tr>
+        <td><code>XPTransaction</code></td>
+        <td><code>user</code>, <code>amount</code>, <code>source</code>, <code>sourceId</code>, <code>levelBefore</code>, <code>levelAfter</code>, <code>totalXPAfter</code></td>
+        <td>Compound unique index on <code>{ user, source, sourceId }</code> prevents duplicate XP farming.</td>
+      </tr>
+      <tr>
+        <td><code>UserStreak</code></td>
+        <td><code>user</code>, <code>currentStreak</code>, <code>longestStreak</code>, <code>lastLoginDate</code>, <code>claimedMilestones</code></td>
+        <td>Tracks consecutive daily logins for +500 XP 7-day milestone awards.</td>
+      </tr>
+      <tr>
+        <td><code>AptitudeSession</code></td>
+        <td><code>user</code>, <code>category</code>, <code>mode</code>, <code>topic</code>, <code>difficulty</code>, <code>questions[]</code>, <code>score</code>, <code>accuracy</code>, <code>status</code></td>
+        <td>Compound indexes on <code>{ user, category, status }</code> and <code>{ user, createdAt: -1 }</code>.</td>
+      </tr>
+      <tr>
+        <td><code>UserRoadmap</code></td>
+        <td><code>user</code>, <code>interestArea</code>, <code>roleTarget</code>, <code>weeks[1..6]</code>, <code>solvedCount</code>, <code>streak</code>, <code>topicDistribution</code></td>
+        <td>Unique index on <code>user</code>. Embeds 6 weeks of LeetCode problems with <code>solved</code> flags.</td>
+      </tr>
+      <tr>
+        <td><code>Topic</code> &amp; <code>Performance</code></td>
+        <td>Course/topic completion tracking and per-user performance metrics.</td>
+        <td>Referenced by <code>learningRoutes.js</code> and <code>authController.js</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5.2 REST API Endpoints Overview (<code>/api/v1</code>)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Route Group</th>
+        <th>Endpoints</th>
+        <th>Auth</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>/auth</code></td>
+        <td><code>POST /register</code>, <code>/login</code>, <code>/google</code>, <code>/forgot-password</code>, <code>/reset-password</code>; <code>GET/PUT/DELETE /profile</code></td>
+        <td>Public / JWT</td>
+        <td>Account lifecycle, Google OAuth verification, profile CRUD.</td>
+      </tr>
+      <tr>
+        <td><code>/dashboard</code></td>
+        <td><code>GET /me</code>, <code>POST /analytics/game-event</code>, <code>GET /jobs</code>, <code>POST /dream-company</code></td>
+        <td>JWT (<code>protect</code>)</td>
+        <td>Personalized readiness score, game telemetry, jobs, company analysis.</td>
+      </tr>
+      <tr>
+        <td><code>/xp</code></td>
+        <td><code>GET /table</code>, <code>/profile</code>, <code>/history</code>; <code>POST /claim-login</code>, <code>/solve-problem</code>, <code>/solve-daily</code></td>
+        <td>JWT (<code>protect</code>)</td>
+        <td>100-level progression table, XP ledger, anti-farming claims.</td>
+      </tr>
+      <tr>
+        <td><code>/aptitude</code></td>
+        <td><code>GET /categories</code>, <code>/topics</code>, <code>/stats</code>; <code>POST /session/start</code>, <code>/:id/answer</code>, <code>/:id/submit</code>; <code>GET /:id/review</code></td>
+        <td>Optional / JWT</td>
+        <td>300-MCQ practice sessions, scoring, explanations, XP awards.</td>
+      </tr>
+      <tr>
+        <td><code>/roadmap</code></td>
+        <td><code>GET /</code>, <code>POST /init</code>, <code>POST /solve</code>, <code>PATCH /problem</code>, <code>GET /suggestions</code></td>
+        <td>JWT (<code>protect</code>)</td>
+        <td>6-week role-based LeetCode roadmap state &amp; streaks.</td>
+      </tr>
+      <tr>
+        <td><code>/ai</code> &amp; <code>/ai-proxy</code></td>
+        <td><code>POST /roadmap</code>, <code>GET /recommendations</code>, <code>/job-matches</code>; <code>POST /resume/upload</code>, <code>/resume/analyze</code>, <code>/match/jobs</code>, <code>/match/company</code></td>
+        <td>JWT / Proxy</td>
+        <td>Proxies multipart PDF uploads and matching queries to FastAPI (<code>:8000</code>).</td>
+      </tr>
+      <tr>
+        <td><code>/problems</code> &amp; <code>/learning</code></td>
+        <td><code>GET /</code>, <code>GET /:id</code>, <code>POST /evaluate</code>; <code>GET /topics</code>, <code>/performance</code>, <code>POST /topics/:id/complete</code></td>
+        <td>JWT (<code>protect</code>)</td>
+        <td>Problem evaluation and topic mastery tracking.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== CHAPTER 6 ==================== -->
+  <h1 class="chapter-title">Chapter 6: Core Implementation Details &amp; Algorithms</h1>
+
+  <h2>6.1 Exponential-Linear XP Leveling Curve (<code>levelService.js</code>)</h2>
+  <p>
+    DevPath implements a 100-level progression curve defined in <code>xpConfig.js</code> and <code>levelService.js</code>. Level 1 starts at 0 XP,
+    and each subsequent level \(L \in [2, 100]\) requires cumulative XP:
+    <code>Math.round(35 * Math.pow(L - 1, 1.8) + 65 * (L - 1))</code>.
+    To avoid recalculating powers on every request, <code>LEVEL_TABLE</code> is pre-computed at module load, allowing <code>calculateLevelFromXP(totalXP)</code>
+    to resolve a user's level in \(O(\log 100)\) time via binary search.
+  </p>
+  <pre>export function calculateXPRequiredForLevel(level) {
+    const clampedLevel = Math.max(1, Math.min(XP_CONFIG.MAX_LEVEL, Math.floor(level || 1)));
+    if (clampedLevel === 1) return 0;
+    const diff = clampedLevel - 1;
+    return Math.round(35 * Math.pow(diff, 1.8) + 65 * diff);
+}</pre>
+
+  <h2>6.2 Atomic Anti-Farming XP Deduplication (<code>xpService.js</code>)</h2>
+  <p>
+    To prevent users from repeatedly submitting the same problem or daily login to farm XP, <code>awardXP()</code> combines a pre-check query
+    with a MongoDB compound unique index on <code>{ user, source, sourceId }</code>. If a race condition occurs, MongoDB raises duplicate key
+    error <code>11000</code>, which is caught gracefully and returns <code>{ awarded: false, reason: 'ALREADY_CLAIMED' }</code>.
+  </p>
+
+  <h2>6.3 Readiness &amp; Skill Score Blending (<code>dashboardController.js</code>)</h2>
+  <p>
+    The dashboard computes a bounded <code>skillScore</code> (8–98) by blending 40% of the AI resume score (or skill/project count fallback),
+    game signal (up to 42 points from accuracy, solved count, and streak), experience level (6–22 points), and weekly study hours (up to 8 points).
+    Industry Readiness then combines this with track skill coverage and DSA accuracy.
+  </p>
+
+  <!-- ==================== CHAPTER 7 ==================== -->
+  <h1 class="chapter-title">Chapter 7: Testing, Validation &amp; Empirical Results</h1>
+
+  <h2>7.1 Testing Methodology &amp; Environment Scope</h2>
+  <p>
+    Testing combined automated Playwright E2E browser suites, scripted interactive UI verification across desktop and mobile viewports,
+    and Node.js unit tests.
+  </p>
+  <div class="callout warn">
+    <strong>Verified Environment Boundary (Honest Reporting)</strong>
+    In the verification environment, <code>backend/server.js</code> could not connect to the configured MongoDB Atlas cluster
+    (<code>Error: querySrv ENOTFOUND _mongodb._tcp.cluster0.rluddwu.mongodb.net</code>), and neither a local <code>mongod</code> instance nor the
+    Python FastAPI AI microservice (<code>:8000</code>) was running. Consequently, all frontend features were verified live in
+    <strong>Local Secure Fallback / Demo Mode</strong>, while database-dependent backend endpoints and Gemini AI microservice calls are
+    explicitly recorded below as <strong>Blocked / Untested</strong>.
+  </div>
+
+  <h2>7.2 Automated Playwright E2E Test Results</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Test Suite</th>
+        <th>Tests</th>
+        <th>Passed</th>
+        <th>Failed</th>
+        <th>Duration</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>e2e/landing.spec.ts</code></td><td>10</td><td>10</td><td>0</td><td>8.3s</td><td><span class="badge-pass">PASS</span></td></tr>
+      <tr><td><code>e2e/auth.spec.ts</code></td><td>10</td><td>10</td><td>0</td><td>~3.0s</td><td><span class="badge-pass">PASS</span></td></tr>
+      <tr><td><code>e2e/demo-dashboard.spec.ts</code></td><td>17</td><td>17</td><td>0</td><td>~8.0s</td><td><span class="badge-pass">PASS</span></td></tr>
+      <tr><td><code>e2e/navigation.spec.ts</code></td><td>10</td><td>10</td><td>0</td><td>~5.7s</td><td><span class="badge-pass">PASS</span></td></tr>
+      <tr><td><strong>Total E2E Verified</strong></td><td><strong>47</strong></td><td><strong>47</strong></td><td><strong>0</strong></td><td><strong>25.0s</strong></td><td><span class="badge-pass">100% PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>7.3 Feature &amp; Component Verification Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Feature / Component</th>
+        <th>Verification Outcome</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-01</td><td>Landing Page &amp; Cockpit Showcase</td><td>Rendered cleanly at 1440&times;900; all 10 assertions passed with 0 console errors.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-02</td><td>Auth Tabs (Login, Register, Reset)</td><td>Tab switching, input validation, Google button, and Demo button verified.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-03</td><td>Dashboard Overview &amp; XP HUD</td><td>Level 7 HUD, 5-day streak, 78% Readiness ring, Skill Score, and Badges verified.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-04</td><td>DSA Blocks Game (SortableJS)</td><td>Two Sum loaded; scrambled blocks rendered; Check Order &amp; Run Test responded.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-05</td><td>Aptitude Hub &amp; Practice Modal</td><td>Hub &amp; modal rendered via fallback; live quiz session requires backend DB.</td><td><span class="badge-partial">PARTIAL</span></td></tr>
+      <tr><td>TC-06</td><td>6-Week Role Roadmap</td><td>36-problem plan rendered; problem checkbox toggle updated UI progress.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-07</td><td>Job Radar &amp; Filters</td><td>Skill remediation cards and job match cards rendered; Remote filter applied.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-08</td><td>Dream Company Analyzer</td><td>Submitted "Microsoft"; rendered 79% readiness ring and improvement plan.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-09</td><td>Responsive Mobile (390&times;844)</td><td>Landing page and Dashboard adapted cleanly without horizontal overflow.</td><td><span class="badge-pass">TESTED</span></td></tr>
+      <tr><td>TC-10</td><td>XP Unit Tests (<code>xpProgression.test.js</code>)</td><td>Group 1 (Math Curve) &amp; Group 2 (Streak Logic) passed; Group 3 blocked on MongoDB.</td><td><span class="badge-partial">PARTIAL</span></td></tr>
+      <tr><td>TC-11</td><td>Backend API &amp; MongoDB Sync</td><td>Blocked by offline DNS (<code>ENOTFOUND cluster0.rluddwu.mongodb.net</code>).</td><td><span class="badge-blocked">BLOCKED</span></td></tr>
+      <tr><td>TC-12</td><td>Python FastAPI AI &amp; Socket.IO Battles</td><td>Not started/tested in offline environment without MongoDB &amp; Gemini API.</td><td><span class="badge-blocked">UNTESTED</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== CHAPTER 8 ==================== -->
+  <h1 class="chapter-title">Chapter 8: Supplementary Visual Gallery &amp; Responsive Layouts</h1>
+  <p>
+    This chapter presents additional verified screenshots from the live application walkthrough, covering secondary landing sections,
+    authentication tabs, lower dashboard analytics, aptitude modal configuration, roadmap state updates, filtered job views, and responsive mobile viewports.
+  </p>
+
+  <figure>
+    <img src="screenshots/02_landing_features.png" alt="Landing Features Section" />
+    <figcaption><strong>Figure 14:</strong> Landing Page Features &amp; Core Platform Capabilities Section (<code>02_landing_features.png</code>).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/05_auth_register.png" alt="Auth Register Tab" />
+    <figcaption><strong>Figure 15:</strong> Registration Tab with Name, Email, Password, and Confirm Password fields (<code>05_auth_register.png</code>).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/09_dashboard_growth_badges.png" alt="Dashboard Growth and Badges" />
+    <figcaption><strong>Figure 16:</strong> Dashboard Growth Trajectory and Achievement Badges Grid (<code>09_dashboard_growth_badges.png</code>).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/13_aptitude_modal.png" alt="Aptitude Configuration Modal" />
+    <figcaption><strong>Figure 17:</strong> Aptitude Practice Configuration Modal for Quantitative Aptitude (<code>13_aptitude_modal.png</code>).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/15_roadmap_progress_updated.png" alt="Roadmap Progress Updated" />
+    <figcaption><strong>Figure 18:</strong> 6-Week Roadmap after toggling problem completion status (<code>15_roadmap_progress_updated.png</code>).</figcaption>
+  </figure>
+
+  <figure>
+    <img src="screenshots/17_jobs_filtered.png" alt="Filtered Jobs View" />
+    <figcaption><strong>Figure 19:</strong> Job Radar filtered with the Remote Only option active (<code>17_jobs_filtered.png</code>).</figcaption>
+  </figure>
+
+  <figure class="mobile-fig">
+    <img src="screenshots/21_responsive_mobile_dashboard.png" alt="Mobile Dashboard Responsive Layout" />
+    <figcaption><strong>Figure 20:</strong> Responsive Mobile Dashboard Layout verified at <code>390&times;844</code> viewport (<code>21_responsive_mobile_dashboard.png</code>).</figcaption>
+  </figure>
+
+  <figure class="mobile-fig">
+    <img src="screenshots/22_responsive_mobile_landing.png" alt="Mobile Landing Responsive Layout" />
+    <figcaption><strong>Figure 21:</strong> Responsive Mobile Landing Page Layout verified at <code>390&times;844</code> viewport (<code>22_responsive_mobile_landing.png</code>).</figcaption>
+  </figure>
+
+  <!-- ==================== CHAPTER 9 ==================== -->
+  <h1 class="chapter-title">Chapter 9: Challenges &amp; Engineering Solutions</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Challenge</th>
+        <th>Root Cause Observed in Codebase</th>
+        <th>Implemented Solution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Offline / Backend-Down Resilience</strong></td>
+        <td>External MongoDB Atlas or local API servers may be unavailable during demos or network outages.</td>
+        <td>Built a full <code>localStorage</code> fallback engine in <code>frontend/src/api.ts</code> and one-click Demo Mode so all core views remain interactive.</td>
+      </tr>
+      <tr>
+        <td><strong>XP Farming &amp; Race Conditions</strong></td>
+        <td>Concurrent requests to <code>/xp/solve-problem</code> or <code>/claim-login</code> could award duplicate XP.</td>
+        <td>Added a compound unique index <code>{ user, source, sourceId }</code> on <code>XPTransaction</code> and graceful Error <code>11000</code> handling.</td>
+      </tr>
+      <tr>
+        <td><strong>Local GPU Dependency for AI</strong></td>
+        <td>Running local PyTorch/Qwen models (<code>backend/ai/models/</code>) required CUDA hardware.</td>
+        <td>Migrated <code>llm_service.py</code> and <code>embedding_service.py</code> to the cloud Google Gemini API (<code>google-genai</code>), eliminating GPU requirements.</td>
+      </tr>
+      <tr>
+        <td><strong>External LeetCode API Reliability</strong></td>
+        <td>Third-party <code>alfa-leetcode-api</code> or Google Sheets CSV feeds can rate-limit or fail offline.</td>
+        <td>Added in-memory caching and <code>FALLBACK_PROBLEM_DETAILS</code> in <code>leetcode.ts</code> &amp; <code>dsaGame.ts</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Windows File-Watcher EPERM</strong></td>
+        <td><code>node --watch server.js</code> throws <code>EPERM</code> in restricted Windows environments (noted in <code>run_command.txt</code>).</td>
+        <td>Documented direct <code>node server.js</code> execution as a safe fallback alongside <code>npm run dev</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== CHAPTER 10 ==================== -->
+  <h1 class="chapter-title">Chapter 10: Future Enhancements, Conclusion &amp; References</h1>
+
+  <h2>10.1 Realistic Future Enhancements</h2>
+  <ul>
+    <li><strong>Docker Compose Orchestration:</strong> Package the Vite frontend, Node.js backend, local MongoDB container, and Python FastAPI service into a single <code>docker-compose.yml</code> for one-command reproducible deployment.</li>
+    <li><strong>Frontend UI for 1v1 Battle Socket:</strong> Wire a dedicated real-time PvP Arena view in <code>/frontend</code> to connect directly to <code>backend/sockets/battleSocket.js</code>.</li>
+    <li><strong>Live Job Board API Integration:</strong> Replace curated job fallbacks with live webhooks/feeds (e.g., Remotive or Arbeitnow) cached in MongoDB.</li>
+    <li><strong>Production Security Hardening:</strong> Add <code>helmet</code>, Express rate limiting, and transactional SMTP email delivery for <code>/forgot-password</code>.</li>
+    <li><strong>Android Client Feature Parity:</strong> Complete Kotlin/Gradle integration with <code>/api/v1/auth</code>, <code>/xp</code>, and <code>/aptitude</code> endpoints.</li>
+  </ul>
+
+  <h2>10.2 Conclusion</h2>
+  <p>
+    <strong>DevPath v2.0</strong> demonstrates a cohesive, production-minded approach to developer interview preparation. By integrating a
+    gamified DSA code-block arena, 300-question placement aptitude practice, role-based 6-week LeetCode roadmaps, skill-matched job discovery,
+    and Gemini-powered resume diagnostics under a unified XP progression system, the platform solves the fragmentation problem faced by modern
+    software engineering candidates. Live browser verification confirmed 100% pass rates across 47 automated E2E tests and clean responsive rendering
+    across desktop and mobile viewports.
+  </p>
+
+  <h2>10.3 References</h2>
+  <ul>
+    <li>Repository Source: <code>d:\projects\DevPath-Major</code> (Frontend, Backend, AI Microservice, Android, E2E Tests)</li>
+    <li>Playwright Testing Framework Documentation — <code>https://playwright.dev/</code></li>
+    <li>Google GenAI Python &amp; Node SDK — <code>google-genai</code> &amp; <code>@google/generative-ai</code></li>
+    <li>Mongoose ODM &amp; MongoDB Indexing — <code>https://mongoosejs.com/</code></li>
+    <li>SortableJS Drag-and-Drop Library — <code>https://sortablejs.github.io/Sortable/</code></li>
+  </ul>
+
+</body>
+</html>

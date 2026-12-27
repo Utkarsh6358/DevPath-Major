@@ -1,0 +1,26 @@
+{
+  "name": "devpath-major",
+  "version": "1.0.0",
+  "description": "> **Note:** This project is currently in development.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Utkarsh6358/DevPath-Major.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Utkarsh6358/DevPath-Major/issues"
+  },
+  "homepage": "https://github.com/Utkarsh6358/DevPath-Major#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@types/node": "^26.6.4"
+  }
+}

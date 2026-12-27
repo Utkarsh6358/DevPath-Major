@@ -16,6 +16,7 @@ async def health_check():
     """Overall system health and component status."""
     return {
         "status": "online",
+        "provider": "google-gemini",
         "llm": llm_service.get_stats(),
         "embeddings": embedding_service.get_stats(),
         "vectorstore": vectorstore_service.get_stats(),

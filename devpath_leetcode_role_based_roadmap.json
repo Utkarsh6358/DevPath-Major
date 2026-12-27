@@ -1,0 +1,1443 @@
+{
+  "program": {
+    "name": "DevPath LeetCode Role-Based Roadmap",
+    "version": "1.0",
+    "duration_weeks": 6,
+    "questions_per_week": 6,
+    "total_weekly_slots_per_role": 36,
+    "roles": [
+      "Frontend Development",
+      "Backend Development",
+      "Full Stack",
+      "Cyber Security",
+      "Computer Networks",
+      "AI/ML",
+      "Data Science",
+      "DevOps",
+      "Competitive Programming",
+      "Just Gaming/Fun"
+    ],
+    "note": "Topics and problems are curated as an interview-oriented foundation. Role relevance indicates how directly a topic supports the selected engineering path; it is not a hiring guarantee."
+  },
+  "topics": {
+    "Arrays & Hashing": {
+      "best_for": [
+        "Frontend Development",
+        "Backend Development",
+        "Full Stack",
+        "AI/ML",
+        "Data Science",
+        "Cyber Security",
+        "DevOps",
+        "Competitive Programming",
+        "Computer Networks",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 1,
+          "title": "Two Sum",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 217,
+          "title": "Contains Duplicate",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 242,
+          "title": "Valid Anagram",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 49,
+          "title": "Group Anagrams",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 238,
+          "title": "Product of Array Except Self",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 128,
+          "title": "Longest Consecutive Sequence",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 560,
+          "title": "Subarray Sum Equals K",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Two Pointers": {
+      "best_for": [
+        "Frontend Development",
+        "Backend Development",
+        "Full Stack",
+        "Data Science",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 125,
+          "title": "Valid Palindrome",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 167,
+          "title": "Two Sum II - Input Array Is Sorted",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 15,
+          "title": "3Sum",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 11,
+          "title": "Container With Most Water",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 2,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 2,
+        "AI/ML": 2,
+        "Data Science": 5,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Sliding Window": {
+      "best_for": [
+        "Frontend Development",
+        "Backend Development",
+        "Full Stack",
+        "AI/ML",
+        "Data Science",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 3,
+          "title": "Longest Substring Without Repeating Characters",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 424,
+          "title": "Longest Repeating Character Replacement",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 567,
+          "title": "Permutation in String",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 239,
+          "title": "Sliding Window Maximum",
+          "difficulty": "Hard"
+        },
+        {
+          "leetcode_id": 76,
+          "title": "Minimum Window Substring",
+          "difficulty": "Hard"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 2,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 2,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Stack & Monotonic Stack": {
+      "best_for": [
+        "Frontend Development",
+        "Backend Development",
+        "Full Stack",
+        "Computer Networks",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 20,
+          "title": "Valid Parentheses",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 155,
+          "title": "Min Stack",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 739,
+          "title": "Daily Temperatures",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 150,
+          "title": "Evaluate Reverse Polish Notation",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 503,
+          "title": "Next Greater Element II",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 735,
+          "title": "Asteroid Collision",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 2,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 5,
+        "AI/ML": 2,
+        "Data Science": 2,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Binary Search": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "Data Science",
+        "DevOps",
+        "Computer Networks",
+        "Competitive Programming",
+        "AI/ML"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 704,
+          "title": "Binary Search",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 33,
+          "title": "Search in Rotated Sorted Array",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 153,
+          "title": "Find Minimum in Rotated Sorted Array",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 162,
+          "title": "Find Peak Element",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 875,
+          "title": "Koko Eating Bananas",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Linked Lists": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "Cyber Security",
+        "DevOps",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 206,
+          "title": "Reverse Linked List",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 21,
+          "title": "Merge Two Sorted Lists",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 141,
+          "title": "Linked List Cycle",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 143,
+          "title": "Reorder List",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 146,
+          "title": "LRU Cache",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 5,
+        "Computer Networks": 2,
+        "AI/ML": 2,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Intervals": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "Frontend Development",
+        "Data Science",
+        "DevOps",
+        "Competitive Programming"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 56,
+          "title": "Merge Intervals",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 57,
+          "title": "Insert Interval",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 435,
+          "title": "Non-overlapping Intervals",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 253,
+          "title": "Meeting Rooms II",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 621,
+          "title": "Task Scheduler",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 2,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 2,
+        "AI/ML": 2,
+        "Data Science": 5,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Trees": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "Cyber Security",
+        "Computer Networks",
+        "AI/ML",
+        "DevOps",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 104,
+          "title": "Maximum Depth of Binary Tree",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 226,
+          "title": "Invert Binary Tree",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 102,
+          "title": "Binary Tree Level Order Traversal",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 98,
+          "title": "Validate Binary Search Tree",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 236,
+          "title": "Lowest Common Ancestor of a Binary Tree",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Graphs & BFS/DFS": {
+      "best_for": [
+        "Computer Networks",
+        "Cyber Security",
+        "DevOps",
+        "Backend Development",
+        "Full Stack",
+        "AI/ML",
+        "Competitive Programming"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 200,
+          "title": "Number of Islands",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 133,
+          "title": "Clone Graph",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 1971,
+          "title": "Find if Path Exists in Graph",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 547,
+          "title": "Number of Provinces",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 261,
+          "title": "Graph Valid Tree",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 417,
+          "title": "Pacific Atlantic Water Flow",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 994,
+          "title": "Rotting Oranges",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Topological Sort & Dependencies": {
+      "best_for": [
+        "Backend Development",
+        "Computer Networks",
+        "DevOps",
+        "Cyber Security",
+        "Competitive Programming",
+        "Full Stack"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 207,
+          "title": "Course Schedule",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 210,
+          "title": "Course Schedule II",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 269,
+          "title": "Alien Dictionary",
+          "difficulty": "Hard"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 2,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 2,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Shortest Path & MST": {
+      "best_for": [
+        "Computer Networks",
+        "DevOps",
+        "Competitive Programming",
+        "Backend Development",
+        "Cyber Security"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 743,
+          "title": "Network Delay Time",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 787,
+          "title": "Cheapest Flights Within K Stops",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 1631,
+          "title": "Path With Minimum Effort",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 1584,
+          "title": "Min Cost to Connect All Points",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 778,
+          "title": "Swim in Rising Water",
+          "difficulty": "Hard"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 2,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 2,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Heap & Priority Queue": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "Data Science",
+        "DevOps",
+        "AI/ML",
+        "Competitive Programming",
+        "Computer Networks"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 215,
+          "title": "Kth Largest Element in an Array",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 347,
+          "title": "Top K Frequent Elements",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 973,
+          "title": "K Closest Points to Origin",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 295,
+          "title": "Find Median from Data Stream",
+          "difficulty": "Hard"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Greedy": {
+      "best_for": [
+        "Competitive Programming",
+        "DevOps",
+        "Data Science",
+        "Backend Development",
+        "Full Stack",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 55,
+          "title": "Jump Game",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 134,
+          "title": "Gas Station",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 621,
+          "title": "Task Scheduler",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 2,
+        "Full Stack": 2,
+        "Cyber Security": 2,
+        "Computer Networks": 2,
+        "AI/ML": 2,
+        "Data Science": 5,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Backtracking": {
+      "best_for": [
+        "Competitive Programming",
+        "AI/ML",
+        "Just Gaming/Fun",
+        "Full Stack",
+        "Frontend Development"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 78,
+          "title": "Subsets",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 46,
+          "title": "Permutations",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 39,
+          "title": "Combination Sum",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 79,
+          "title": "Word Search",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 17,
+          "title": "Letter Combinations of a Phone Number",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 51,
+          "title": "N-Queens",
+          "difficulty": "Hard"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 5,
+        "Backend Development": 2,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 2,
+        "AI/ML": 5,
+        "Data Science": 2,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Dynamic Programming": {
+      "best_for": [
+        "AI/ML",
+        "Data Science",
+        "Competitive Programming",
+        "Backend Development",
+        "Full Stack",
+        "Computer Networks"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 70,
+          "title": "Climbing Stairs",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 198,
+          "title": "House Robber",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 322,
+          "title": "Coin Change",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 62,
+          "title": "Unique Paths",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 300,
+          "title": "Longest Increasing Subsequence",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 416,
+          "title": "Partition Equal Subset Sum",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 72,
+          "title": "Edit Distance",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 2,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Matrix & Grid": {
+      "best_for": [
+        "AI/ML",
+        "Data Science",
+        "Computer Networks",
+        "Competitive Programming",
+        "Just Gaming/Fun"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 73,
+          "title": "Set Matrix Zeroes",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 54,
+          "title": "Spiral Matrix",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 48,
+          "title": "Rotate Image",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 200,
+          "title": "Number of Islands",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 79,
+          "title": "Word Search",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 2,
+        "Full Stack": 2,
+        "Cyber Security": 2,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 5,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 5
+      }
+    },
+    "Bit Manipulation": {
+      "best_for": [
+        "Cyber Security",
+        "Competitive Programming",
+        "AI/ML",
+        "Backend Development",
+        "Computer Networks"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 136,
+          "title": "Single Number",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 191,
+          "title": "Number of 1 Bits",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 338,
+          "title": "Counting Bits",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 190,
+          "title": "Reverse Bits",
+          "difficulty": "Easy"
+        },
+        {
+          "leetcode_id": 137,
+          "title": "Single Number II",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 371,
+          "title": "Sum of Two Integers",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 2,
+        "Full Stack": 2,
+        "Cyber Security": 5,
+        "Computer Networks": 5,
+        "AI/ML": 5,
+        "Data Science": 2,
+        "DevOps": 2,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    },
+    "Design & Data Structures": {
+      "best_for": [
+        "Backend Development",
+        "Full Stack",
+        "DevOps",
+        "Cyber Security",
+        "Computer Networks"
+      ],
+      "questions": [
+        {
+          "leetcode_id": 146,
+          "title": "LRU Cache",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 355,
+          "title": "Design Twitter",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 981,
+          "title": "Time Based Key-Value Store",
+          "difficulty": "Medium"
+        },
+        {
+          "leetcode_id": 1396,
+          "title": "Design Underground System",
+          "difficulty": "Medium"
+        }
+      ],
+      "role_relevance": {
+        "Frontend Development": 2,
+        "Backend Development": 5,
+        "Full Stack": 5,
+        "Cyber Security": 5,
+        "Computer Networks": 2,
+        "AI/ML": 2,
+        "Data Science": 2,
+        "DevOps": 5,
+        "Competitive Programming": 5,
+        "Just Gaming/Fun": 2
+      }
+    }
+  },
+  "role_roadmaps": {
+    "Frontend Development": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Two Pointers",
+            "Strings"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Sliding Window",
+            "Stack & Monotonic Stack",
+            "Arrays & Hashing"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Binary Search",
+            "Intervals",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Matrix & Grid"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Backtracking",
+            "Heap & Priority Queue",
+            "Greedy"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Graphs & BFS/DFS",
+            "Design & Data Structures"
+          ]
+        }
+      ]
+    },
+    "Backend Development": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Binary Search",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Sliding Window",
+            "Stack & Monotonic Stack",
+            "Intervals"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Heap & Priority Queue",
+            "Graphs & BFS/DFS"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Topological Sort & Dependencies",
+            "Shortest Path & MST",
+            "Graphs & BFS/DFS"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Dynamic Programming",
+            "Greedy",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Design & Data Structures",
+            "Dynamic Programming",
+            "Graphs & BFS/DFS"
+          ]
+        }
+      ]
+    },
+    "Full Stack": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Two Pointers",
+            "Sliding Window"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Stack & Monotonic Stack",
+            "Binary Search",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Intervals",
+            "Trees",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Graphs & BFS/DFS",
+            "Matrix & Grid",
+            "Topological Sort & Dependencies"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Backtracking",
+            "Greedy",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Graphs & BFS/DFS",
+            "Design & Data Structures"
+          ]
+        }
+      ]
+    },
+    "Cyber Security": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Bit Manipulation",
+            "Strings"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Sliding Window",
+            "Stack & Monotonic Stack",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Matrix & Grid"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Topological Sort & Dependencies",
+            "Shortest Path & MST",
+            "Graphs & BFS/DFS"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Bit Manipulation",
+            "Heap & Priority Queue",
+            "Dynamic Programming"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Design & Data Structures",
+            "Graphs & BFS/DFS",
+            "Dynamic Programming"
+          ]
+        }
+      ]
+    },
+    "Computer Networks": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Binary Search",
+            "Stack & Monotonic Stack"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Matrix & Grid"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Topological Sort & Dependencies",
+            "Graphs & BFS/DFS",
+            "Shortest Path & MST"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Shortest Path & MST",
+            "Heap & Priority Queue",
+            "Greedy"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Graphs & BFS/DFS",
+            "Dynamic Programming",
+            "Topological Sort & Dependencies"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Shortest Path & MST",
+            "Design & Data Structures",
+            "Dynamic Programming"
+          ]
+        }
+      ]
+    },
+    "AI/ML": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Matrix & Grid",
+            "Sliding Window"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Binary Search",
+            "Heap & Priority Queue",
+            "Arrays & Hashing"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Matrix & Grid"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Backtracking",
+            "Graphs & BFS/DFS",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Dynamic Programming",
+            "Bit Manipulation",
+            "Greedy"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Backtracking",
+            "Graphs & BFS/DFS"
+          ]
+        }
+      ]
+    },
+    "Data Science": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Two Pointers",
+            "Sliding Window"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Binary Search",
+            "Heap & Priority Queue",
+            "Intervals"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Matrix & Grid",
+            "Arrays & Hashing",
+            "Sliding Window"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Intervals",
+            "Greedy",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Dynamic Programming",
+            "Binary Search",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Matrix & Grid",
+            "Arrays & Hashing"
+          ]
+        }
+      ]
+    },
+    "DevOps": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Binary Search",
+            "Intervals"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Heap & Priority Queue",
+            "Stack & Monotonic Stack",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Topological Sort & Dependencies"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Shortest Path & MST",
+            "Graphs & BFS/DFS",
+            "Topological Sort & Dependencies"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Greedy",
+            "Heap & Priority Queue",
+            "Intervals"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Design & Data Structures",
+            "Dynamic Programming",
+            "Shortest Path & MST"
+          ]
+        }
+      ]
+    },
+    "Competitive Programming": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Two Pointers",
+            "Sliding Window"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Binary Search",
+            "Stack & Monotonic Stack",
+            "Intervals"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Shortest Path & MST",
+            "Topological Sort & Dependencies",
+            "Graphs & BFS/DFS"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Backtracking",
+            "Greedy",
+            "Bit Manipulation"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Matrix & Grid",
+            "Graphs & BFS/DFS"
+          ]
+        }
+      ]
+    },
+    "Just Gaming/Fun": {
+      "weekly_focus": [
+        {
+          "week": 1,
+          "topics": [
+            "Arrays & Hashing",
+            "Two Pointers",
+            "Stack & Monotonic Stack"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": [
+            "Sliding Window",
+            "Binary Search",
+            "Linked Lists"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": [
+            "Trees",
+            "Graphs & BFS/DFS",
+            "Matrix & Grid"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": [
+            "Backtracking",
+            "Greedy",
+            "Heap & Priority Queue"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": [
+            "Dynamic Programming",
+            "Graphs & BFS/DFS",
+            "Backtracking"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": [
+            "Dynamic Programming",
+            "Bit Manipulation",
+            "Graphs & BFS/DFS"
+          ]
+        }
+      ]
+    }
+  }
+}

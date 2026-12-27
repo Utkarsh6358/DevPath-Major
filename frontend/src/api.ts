@@ -1,13 +1,80 @@
 import type { DsaGameEvent } from './dsaGame';
+import roleRoadmapJson from './data/devpath_leetcode_role_based_roadmap.json';
+import {
+  XP_CONFIG,
+  calculateLevelFromXP,
+  calculateXPProgress,
+  type XPProgressDetails,
+  type LevelTableEntry,
+  getLevelTable,
+} from './xpConfig';
+
+export {
+  XP_CONFIG,
+  calculateLevelFromXP,
+  calculateXPProgress,
+  type XPProgressDetails,
+  type LevelTableEntry,
+  getLevelTable,
+};
+
+export interface XPProfileResponse {
+  currentXP: number;
+  level: number;
+  xpProgress: XPProgressDetails;
+  streak: {
+    currentStreak: number;
+    longestStreak: number;
+    lastLoginDate: string | null;
+    claimedMilestones: number[];
+  };
+}
+
+export interface XPAwardResponse {
+  awarded: boolean;
+  xpAwarded: number;
+  newXP: number;
+  oldLevel: number;
+  newLevel: number;
+  levelUp: boolean;
+  levelsGained: number;
+  xpProgress: XPProgressDetails;
+  streak?: {
+    currentStreak: number;
+    longestStreak: number;
+    lastLoginDate: string | null;
+    claimedMilestones: number[];
+  };
+  streakMilestoneReached?: boolean;
+  message?: string;
+}
+
+export interface XPTransactionRecord {
+  _id: string;
+  source: string;
+  sourceId: string;
+  xpAwarded: number;
+  resultingXP: number;
+  metadata?: Record<string, any>;
+  createdAt: string;
+}
+
+export interface XPHistoryResponse {
+  transactions: XPTransactionRecord[];
+  total: number;
+  limit: number;
+  skip: number;
+}
 
 const REMOTE_API_BASE =
   (import.meta.env.VITE_DEVPATH_API_BASE as string | undefined)?.trim() ||
-  'http://localhost:3000/api/v1';
+  'http://localhost:3001/api/v1';
 
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   session: 'devpath.session.v2',
   localUsers: 'devpath.local-users.v2',
   resetRequests: 'devpath.reset-requests.v2',
+  roadmapPrefix: 'devpath.roadmap.',
 } as const;
 
 export type AuthMode = 'login' | 'register';
@@ -24,7 +91,7 @@ export type InterestArea =
   | 'competitive'
   | 'gaming';
 
-export type DashboardSection = 'overview' | 'game' | 'roadmap' | 'jobs' | 'companies' | 'profile';
+export type DashboardSection = 'overview' | 'game' | 'roadmap' | 'jobs' | 'companies' | 'profile' | 'aptitude';
 
 export interface AuthPayload {
   name?: string;
@@ -34,9 +101,32 @@ export interface AuthPayload {
   experienceLevel?: ExperienceLevel;
 }
 
+export interface SectionScore {
+  score: number;
+  max: number;
+  status: 'pass' | 'warn' | 'fail';
+  feedback: string;
+}
+
+export interface KeywordAnalysis {
+  found_keywords: string[];
+  missing_keywords: string[];
+  keyword_density_score: number;
+}
+
+export interface ImprovementTip {
+  priority: 'high' | 'medium' | 'low';
+  tip: string;
+}
+
 export interface ResumeInsights {
   fileName?: string;
   uploadedAt?: string;
+  ats_score?: number;
+  section_scores?: Record<string, SectionScore>;
+  keyword_analysis?: KeywordAnalysis;
+  improvement_tips?: ImprovementTip[];
+  formatting_issues?: string[];
   skills: string[];
   technologies: string[];
   technical_skills: string[];
@@ -57,6 +147,7 @@ export interface ResumeInsights {
   learning_roadmap: string[];
   suggested_projects: string[];
   career_recommendations: string[];
+  raw_text?: string;
 }
 
 export interface UserPreferences {
@@ -82,6 +173,7 @@ export interface GameAnalytics {
   currentScore: number;
   highScore: number;
   xp: number;
+  level?: number;
   streak: number;
   rank: string;
   accuracy: number;
@@ -111,6 +203,13 @@ export interface UserSession {
   preferences: UserPreferences;
   resumeInsights: ResumeInsights;
   analytics: GameAnalytics;
+  xpProgress?: XPProgressDetails;
+  streak?: {
+    currentStreak: number;
+    longestStreak: number;
+    lastLoginDate: string | null;
+    claimedMilestones: number[];
+  };
 }
 
 export interface LearningTrack {
@@ -170,6 +269,39 @@ export interface SkillRecommendation {
   challenge: string;
 }
 
+export interface RoadmapProblem {
+  id: string;
+  title: string;
+  slug: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  topic: string;
+  solved: boolean;
+  leetcodeId?: number | null;
+  leetcodeUrl?: string | null;
+}
+
+export interface RoadmapWeek {
+  week: number;
+  title: string;
+  focus: string;
+  problems: RoadmapProblem[];
+}
+
+export interface RoadmapProgress {
+  _id?: string;
+  interestArea: InterestArea;
+  roleTarget: string;
+  streak: number;
+  bestStreak: number;
+  solvedCount: number;
+  totalProblems: number;
+  completionPercent: number;
+  lastSolvedAt?: string;
+  suggestions: string[];
+  topicDistribution: Record<string, number>;
+  weeks: RoadmapWeek[];
+}
+
 export interface CompanyAnalysis {
   company: string;
   probability: number;
@@ -203,6 +335,13 @@ interface RemoteAuthResponse {
   preferences?: Partial<UserPreferences>;
   resumeInsights?: Partial<ResumeInsights>;
   analytics?: Partial<GameAnalytics>;
+  xpProgress?: XPProgressDetails;
+  streak?: {
+    currentStreak: number;
+    longestStreak: number;
+    lastLoginDate: string | null;
+    claimedMilestones: number[];
+  };
 }
 
 class RemoteUnavailableError extends Error {}
@@ -321,13 +460,28 @@ export const INTEREST_AREAS: LearningTrack[] = [
 ];
 
 const DEFAULT_RESUME_INSIGHTS: ResumeInsights = {
+  fileName: 'resume-not-uploaded',
+  uploadedAt: new Date(0).toISOString(),
   skills: [],
   technologies: [],
+  technical_skills: [],
+  soft_skills: [],
+  frameworks: [],
+  languages: [],
   experience: [],
+  experience_level: 'junior',
   projects: [],
+  weaknesses: [],
   weakAreas: ['Resume not uploaded yet', 'Needs more verified project evidence'],
   summary: 'Upload a resume to unlock a sharper skill profile.',
   confidence: 0,
+  resume_score: 0,
+  industry_readiness_score: 0,
+  recommended_roles: [],
+  skill_gaps: [],
+  learning_roadmap: [],
+  suggested_projects: [],
+  career_recommendations: [],
 };
 
 const DEFAULT_ANALYTICS: GameAnalytics = {
@@ -387,7 +541,7 @@ const KEYWORDS = {
   weakAreas: ['testing', 'accessibility', 'system design', 'optimization', 'security', 'deployment', 'databases', 'dsa'],
 };
 
-function readStorage<T>(key: string, fallback: T): T {
+export function readStorage<T>(key: string, fallback: T): T {
   try {
     const raw = window.localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
@@ -396,7 +550,7 @@ function readStorage<T>(key: string, fallback: T): T {
   }
 }
 
-function writeStorage(key: string, value: unknown) {
+export function writeStorage(key: string, value: unknown) {
   window.localStorage.setItem(key, JSON.stringify(value));
 }
 
@@ -450,9 +604,20 @@ function normalizeResumeInsights(patch: any = {}): ResumeInsights {
   const weaknesses = Array.isArray(patch.weaknesses) ? patch.weaknesses : [];
   const mergedWeakAreas = unique([...(Array.isArray(patch.weakAreas) ? patch.weakAreas : []), ...weaknesses]);
 
+  const atsScore = clamp(Number(patch.ats_score ?? patch.resume_score ?? patch.confidence ?? 0), 0, 100);
+
   return {
     fileName: patch.fileName,
-    uploadedAt: patch.uploadedAt,
+    uploadedAt: patch.uploadedAt || new Date().toISOString(),
+    ats_score: atsScore,
+    section_scores: typeof patch.section_scores === 'object' && patch.section_scores !== null ? patch.section_scores : {},
+    keyword_analysis: patch.keyword_analysis || {
+      found_keywords: mergedSkills,
+      missing_keywords: weaknesses,
+      keyword_density_score: Math.min(100, mergedSkills.length * 8),
+    },
+    improvement_tips: Array.isArray(patch.improvement_tips) ? patch.improvement_tips : [],
+    formatting_issues: Array.isArray(patch.formatting_issues) ? patch.formatting_issues : [],
     skills: mergedSkills,
     technologies: Array.isArray(patch.technologies) ? patch.technologies : [],
     technical_skills: technical,
@@ -465,24 +630,27 @@ function normalizeResumeInsights(patch: any = {}): ResumeInsights {
     weaknesses: weaknesses,
     weakAreas: mergedWeakAreas.length > 0 ? mergedWeakAreas : [...DEFAULT_RESUME_INSIGHTS.weakAreas],
     summary: patch.summary?.trim() || patch.recruiter_summary?.trim() || DEFAULT_RESUME_INSIGHTS.summary,
-    confidence: clamp(Number(patch.confidence ?? patch.resume_score ?? 0), 0, 100),
-    resume_score: clamp(Number(patch.resume_score ?? 0), 0, 100),
-    industry_readiness_score: clamp(Number(patch.industry_readiness_score ?? 0), 0, 100),
+    confidence: atsScore > 0 ? atsScore : clamp(Number(patch.confidence ?? 0), 0, 100),
+    resume_score: atsScore,
+    industry_readiness_score: clamp(Number(patch.industry_readiness_score ?? Math.round(atsScore * 0.92)), 0, 100),
     recommended_roles: Array.isArray(patch.recommended_roles) ? patch.recommended_roles : [],
     skill_gaps: Array.isArray(patch.skill_gaps) ? patch.skill_gaps : [],
     learning_roadmap: Array.isArray(patch.learning_roadmap) ? patch.learning_roadmap : [],
     suggested_projects: Array.isArray(patch.suggested_projects) ? patch.suggested_projects : [],
     career_recommendations: Array.isArray(patch.career_recommendations) ? patch.career_recommendations : [],
+    raw_text: patch.raw_text,
   };
 }
 
 function normalizeAnalytics(patch: Partial<GameAnalytics> = {}): GameAnalytics {
+  const xp = Number(patch.xp ?? 0);
   return {
     currentScore: Number(patch.currentScore ?? 0),
     highScore: Number(patch.highScore ?? 0),
-    xp: Number(patch.xp ?? 0),
+    xp,
+    level: patch.level ? Number(patch.level) : calculateLevelFromXP(xp),
     streak: Number(patch.streak ?? 0),
-    rank: patch.rank || 'Unranked',
+    rank: patch.rank || `Level ${calculateLevelFromXP(xp)}`,
     accuracy: Number(patch.accuracy ?? 0),
     averageSpeedSeconds: Number(patch.averageSpeedSeconds ?? 0),
     solvedCount: Number(patch.solvedCount ?? 0),
@@ -493,6 +661,7 @@ function normalizeAnalytics(patch: Partial<GameAnalytics> = {}): GameAnalytics {
 }
 
 function createSessionFromRecord(record: LocalUserRecord, token?: string, source: UserSession['source'] = 'local'): UserSession {
+  const analytics = normalizeAnalytics(record.analytics);
   return {
     id: record.id,
     name: record.name,
@@ -504,11 +673,13 @@ function createSessionFromRecord(record: LocalUserRecord, token?: string, source
     onboardingComplete: record.onboardingComplete,
     preferences: normalizePreferences(record.preferences),
     resumeInsights: normalizeResumeInsights(record.resumeInsights),
-    analytics: normalizeAnalytics(record.analytics),
+    analytics,
+    xpProgress: calculateXPProgress(analytics.xp),
   };
 }
 
 function sessionFromRemote(remote: RemoteAuthResponse, patch: Partial<UserPreferences> = {}): UserSession {
+  const analytics = normalizeAnalytics(remote.analytics);
   return {
     id: remote._id,
     name: remote.name,
@@ -520,7 +691,9 @@ function sessionFromRemote(remote: RemoteAuthResponse, patch: Partial<UserPrefer
     onboardingComplete: Boolean(remote.onboardingComplete),
     preferences: normalizePreferences({ ...remote.preferences, ...patch }),
     resumeInsights: normalizeResumeInsights(remote.resumeInsights),
-    analytics: normalizeAnalytics(remote.analytics),
+    analytics,
+    xpProgress: remote.xpProgress || calculateXPProgress(analytics.xp),
+    streak: remote.streak,
   };
 }
 
@@ -663,6 +836,7 @@ export function loadStoredSession(): UserSession | null {
     return null;
   }
 
+  const analytics = normalizeAnalytics(raw.analytics);
   const session: UserSession = {
     id: typeof raw.id === 'string' ? raw.id : `local-${crypto.randomUUID()}`,
     name: raw.name,
@@ -674,7 +848,9 @@ export function loadStoredSession(): UserSession | null {
     onboardingComplete: Boolean(raw.onboardingComplete),
     preferences: normalizePreferences(raw.preferences),
     resumeInsights: normalizeResumeInsights(raw.resumeInsights),
-    analytics: normalizeAnalytics(raw.analytics),
+    analytics,
+    xpProgress: (raw as any).xpProgress || calculateXPProgress(analytics.xp),
+    streak: (raw as any).streak,
   };
 
   return persistSession(session);
@@ -772,6 +948,21 @@ export async function requestPasswordReset(email: string): Promise<string> {
   return 'If an account exists, password reset instructions have been prepared.';
 }
 
+export async function deleteAccount(session: UserSession): Promise<void> {
+  try {
+    if (session.source === 'remote' && session.token) {
+      await requestJson('/auth/profile', {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${session.token}` },
+      });
+    }
+  } finally {
+    const localUsers = readLocalUsers().filter((user) => user.email !== session.email);
+    saveLocalUsers(localUsers);
+    removeStorage(STORAGE_KEYS.session);
+  }
+}
+
 export function createDemoSession(): UserSession {
   const session: UserSession = {
     id: 'demo-devpath-user',
@@ -843,6 +1034,8 @@ export async function updateSession(session: UserSession, patch: Partial<UserSes
     preferences: patch.preferences ? normalizePreferences({ ...session.preferences, ...patch.preferences }) : session.preferences,
     resumeInsights: patch.resumeInsights ? normalizeResumeInsights({ ...session.resumeInsights, ...patch.resumeInsights }) : session.resumeInsights,
     analytics: patch.analytics ? normalizeAnalytics({ ...session.analytics, ...patch.analytics }) : session.analytics,
+    xpProgress: patch.xpProgress || (patch.analytics ? calculateXPProgress(patch.analytics.xp) : session.xpProgress),
+    streak: patch.streak || session.streak,
   };
 
   if (session.source === 'remote' && session.token) {
@@ -853,6 +1046,7 @@ export async function updateSession(session: UserSession, patch: Partial<UserSes
       if (patch.preferences) updatePayload.preferences = patch.preferences;
       if (patch.resumeInsights) updatePayload.resumeInsights = patch.resumeInsights;
       if (patch.onboardingComplete !== undefined) updatePayload.onboardingComplete = patch.onboardingComplete;
+      if (patch.analytics) updatePayload.analytics = patch.analytics;
 
       if (Object.keys(updatePayload).length > 0) {
         await requestJson('/auth/profile', {
@@ -887,34 +1081,44 @@ export async function uploadResumeToAI(session: UserSession, file: File, targetR
   formData.append('resume', file);
   if (targetRole) formData.append('target_role', targetRole);
 
+  const token = session?.token || 'demo-devpath-token';
+
   try {
     const response = await fetch(`${REMOTE_API_BASE}/ai-proxy/resume/upload`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${session.token}`,
+        Authorization: `Bearer ${token}`,
       },
       body: formData,
     });
 
     if (!response.ok) {
-      throw new Error(`AI upload failed: ${response.statusText}`);
+      const errData = await response.json().catch(() => ({}));
+      const errMsg = errData.message || errData.details || response.statusText;
+      throw new Error(`AI Resume Screening failed: ${errMsg}`);
     }
 
     const data = await response.json();
-    const insights = normalizeResumeInsights(data);
-    
-    // If AI failed to extract JSON properly (returned 0s), use local extraction on the beautifully cleaned text
-    if (insights.resume_score === 0 && insights.skills.length === 0) {
-      console.warn("AI returned 0 score, falling back to local extraction using cleaned text");
-      return analyzeResumeText(file.name, data.raw_text || await file.text());
+    if (!data.fileName) {
+      data.fileName = file.name;
     }
-    
+    const insights = normalizeResumeInsights(data);
     return insights;
-  } catch (error) {
-    console.error("Upload to AI failed:", error);
-    // Fall back to local text extraction if API fails
-    const text = await file.text();
-    return analyzeResumeText(file.name, text);
+  } catch (error: any) {
+    console.warn("AI resume upload encountered error, falling back:", error);
+    const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+    if (isPdf) {
+      throw new Error(
+        error?.message && !error.message.includes('fetch')
+          ? error.message
+          : 'ATS backend server (localhost:3001) is unreachable. Please ensure the backend server is running.'
+      );
+    }
+    // If backend or network is unreachable for plain-text files, fall back to local text extraction
+    const rawText = await file.text().catch(() => '');
+    const fallback = analyzeResumeText(file.name, rawText);
+    fallback.summary = `Note: ${error?.message || 'Backend unreachable'}. Local heuristic scan shown.`;
+    return fallback;
   }
 }
 
@@ -935,20 +1139,273 @@ export function analyzeResumeText(fileName: string, rawText: string): ResumeInsi
     .slice(0, 4);
   const confidence = clamp(foundSkills.length * 8 + projectLines.length * 9 + experienceLines.length * 7, 18, 94);
 
+  const recommendedRoles = foundSkills.length > 0 ? ['Frontend Developer', 'Software Engineer', 'Product-focused Engineer'] : [];
+  const learningRoadmap = foundSkills.length > 0 ? ['Strengthen core fundamentals', 'Add project proof points', 'Sharpen interview-ready communication'] : [];
+
   return {
     fileName,
     uploadedAt: new Date().toISOString(),
     skills: unique(foundSkills),
     technologies: unique(technologies),
+    technical_skills: unique(foundSkills),
+    soft_skills: ['Communication', 'Problem solving'],
+    frameworks: unique(technologies.filter((tech) => !['dsa', 'algorithms'].includes(tech))),
+    languages: unique(foundSkills.filter((skill) => !['dsa', 'algorithms', 'networking', 'cyber security'].includes(skill))),
     experience: experienceLines.length ? experienceLines : ['No clear experience section detected yet.'],
+    experience_level: 'junior',
     projects: projectLines.length ? projectLines : ['No project lines detected yet. Add project impact and tech stack.'],
+    weaknesses: unique(weakAreas).slice(0, 5),
     weakAreas: unique(weakAreas).slice(0, 5),
     summary:
       foundSkills.length > 0
         ? `Detected ${foundSkills.length} skill signals and ${projectLines.length} project signal(s). The profile is usable for personalized recommendations.`
         : 'The resume was uploaded, but text extraction was limited. Add a text-based PDF/DOC or paste clearer project and skill sections.',
     confidence,
+    resume_score: confidence,
+    industry_readiness_score: clamp(Math.round(confidence * 0.9), 0, 100),
+    recommended_roles: recommendedRoles,
+    skill_gaps: unique(weakAreas).slice(0, 5),
+    learning_roadmap: learningRoadmap,
+    suggested_projects: projectLines.length ? projectLines : ['Capstone project', 'Portfolio improvement sprint'],
+    career_recommendations: recommendedRoles,
   };
+}
+
+const ROLE_KEY_MAP: Record<string, string> = {
+  frontend: 'frontend',
+  backend: 'backend',
+  fullstack: 'fullstack',
+  cybersecurity: 'cybersecurity',
+  networks: 'networks',
+  aiml: 'aiml',
+  datascience: 'datascience',
+  devops: 'devops',
+  competitive: 'competitive',
+  gaming: 'gaming',
+};
+
+const ROLE_JSON_NAME_MAP: Record<string, string> = {
+  frontend: 'Frontend Development',
+  backend: 'Backend Development',
+  fullstack: 'Full Stack',
+  cybersecurity: 'Cyber Security',
+  networks: 'Computer Networks',
+  aiml: 'AI/ML',
+  datascience: 'Data Science',
+  devops: 'DevOps',
+  competitive: 'Competitive Programming',
+  gaming: 'Just Gaming/Fun',
+};
+
+const ROLE_TARGET_MAP: Record<string, string> = {
+  frontend: 'junior frontend role',
+  backend: 'junior backend role',
+  fullstack: 'junior full-stack role',
+  cybersecurity: 'security internship',
+  networks: 'network-focused software role',
+  aiml: 'AI/ML internship',
+  datascience: 'data analyst or data science internship',
+  devops: 'cloud or DevOps internship',
+  competitive: 'algorithm-heavy internship interview',
+  gaming: 'confident hobby-to-career learner',
+};
+
+function slugifyRoadmapTitle(value = ''): string {
+  return (
+    value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || 'roadmap-problem'
+  );
+}
+
+function buildRoleWeeksFromJson(interestArea: InterestArea = 'frontend'): RoadmapWeek[] {
+  const roleKey = ROLE_KEY_MAP[interestArea] || 'frontend';
+  const jsonRoleName = ROLE_JSON_NAME_MAP[roleKey] || 'Frontend Development';
+  const rawData = roleRoadmapJson as any;
+  const roleRoadmap = rawData.role_roadmaps?.[jsonRoleName];
+  const topicsData = rawData.topics || {};
+
+  if (!roleRoadmap || !Array.isArray(roleRoadmap.weekly_focus)) {
+    return Array.from({ length: 6 }, (_, i) => ({
+      week: i + 1,
+      title: `Week ${i + 1}`,
+      focus: 'Foundations and practice',
+      problems: [],
+    }));
+  }
+
+  const diffOrder: Record<string, number> = { Easy: 0, Medium: 1, Hard: 2 };
+
+  return roleRoadmap.weekly_focus.map((weekFocus: any) => {
+    const weekProblems: RoadmapProblem[] = [];
+    const seenIds = new Set<number>();
+    const topics: string[] = weekFocus.topics || [];
+
+    topics.forEach((topicName: string) => {
+      const topicData = topicsData[topicName];
+      if (!topicData) return;
+
+      const relevance = topicData.role_relevance?.[jsonRoleName] ?? 0;
+      if (relevance < 2) return;
+
+      (topicData.questions || []).forEach((q: any) => {
+        if (seenIds.has(q.leetcode_id)) return;
+        seenIds.add(q.leetcode_id);
+
+        const slug = slugifyRoadmapTitle(q.title);
+        weekProblems.push({
+          id: String(q.leetcode_id),
+          title: q.title,
+          slug,
+          difficulty: q.difficulty || 'Easy',
+          topic: topicName,
+          leetcodeId: q.leetcode_id,
+          leetcodeUrl: `https://leetcode.com/problems/${slug}/`,
+          solved: false,
+        });
+      });
+    });
+
+    weekProblems.sort((a, b) => (diffOrder[a.difficulty] ?? 1) - (diffOrder[b.difficulty] ?? 1));
+
+    return {
+      week: weekFocus.week,
+      title: `Week ${weekFocus.week}: ${topics[0] ?? 'Core Focus'}`,
+      focus: topics.join(' · '),
+      problems: weekProblems.slice(0, 6),
+    };
+  });
+}
+
+function getLocalRoadmapStorageKey(sessionOrArea: string): string {
+  return `${STORAGE_KEYS.roadmapPrefix}${sessionOrArea}`;
+}
+
+export function buildLocalRoadmapProgress(interestArea: InterestArea = 'frontend', sessionKey?: string): RoadmapProgress {
+  const normalized = INTEREST_AREAS.some((track) => track.id === interestArea) ? interestArea : 'frontend';
+  const roleTarget = ROLE_TARGET_MAP[normalized] || `${normalized} learning path`;
+  const storageKey = getLocalRoadmapStorageKey(sessionKey || normalized);
+  const savedState = readStorage<Record<string, boolean>>(storageKey, {});
+
+  const weeks = buildRoleWeeksFromJson(normalized).map((week) => ({
+    ...week,
+    problems: week.problems.map((problem) => ({
+      ...problem,
+      solved: Boolean(savedState[problem.id] || savedState[problem.slug]),
+    })),
+  }));
+
+  const totalProblems = weeks.reduce((sum, week) => sum + week.problems.length, 0);
+  const solvedCount = weeks.reduce(
+    (count, entry) => count + entry.problems.filter((problem) => problem.solved).length,
+    0,
+  );
+  const completionPercent = totalProblems > 0 ? Math.round((solvedCount / totalProblems) * 100) : 0;
+
+  return {
+    interestArea: normalized,
+    roleTarget,
+    streak: Math.min(solvedCount, 7),
+    bestStreak: Math.max(solvedCount, 3),
+    solvedCount,
+    totalProblems,
+    completionPercent,
+    suggestions: ['Work through this week’s problem block to build interview confidence.'],
+    topicDistribution: {},
+    weeks,
+  };
+}
+
+export async function initializeRoadmap(session: UserSession, interestArea: InterestArea = session.preferences.interestArea): Promise<RoadmapProgress> {
+  if (session.source === 'local' || !session.token) {
+    return buildLocalRoadmapProgress(interestArea, session.id);
+  }
+  try {
+    return await requestJson<RoadmapProgress>('/roadmap/init', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.token}` },
+      body: JSON.stringify({ interestArea, roleTarget: session.preferences.goal }),
+    });
+  } catch (error) {
+    console.warn('Roadmap init failed, using local role roadmap.', error);
+    return buildLocalRoadmapProgress(interestArea, session.id);
+  }
+}
+
+export async function getRoadmapProgress(session: UserSession): Promise<RoadmapProgress> {
+  if (session.source === 'local' || !session.token) {
+    return buildLocalRoadmapProgress(session.preferences.interestArea, session.id);
+  }
+  try {
+    return await requestJson<RoadmapProgress>('/roadmap', {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${session.token}` },
+    });
+  } catch (error) {
+    console.warn('Roadmap fetch failed, using local role roadmap.', error);
+    return buildLocalRoadmapProgress(session.preferences.interestArea, session.id);
+  }
+}
+
+export async function toggleRoadmapProblem(session: UserSession, week: number, problemId: string, solved: boolean): Promise<RoadmapProgress> {
+  const storageKey = getLocalRoadmapStorageKey(session.id || session.preferences.interestArea);
+  const savedState = readStorage<Record<string, boolean>>(storageKey, {});
+  savedState[problemId] = solved;
+  writeStorage(storageKey, savedState);
+
+  if (session.source === 'remote' && session.token) {
+    try {
+      return await requestJson<RoadmapProgress>('/roadmap/problem', {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${session.token}` },
+        body: JSON.stringify({ week, problemId, solved }),
+      });
+    } catch (error) {
+      console.warn('Roadmap problem remote update failed, keeping saved local state.', error);
+    }
+  }
+
+  return buildLocalRoadmapProgress(session.preferences.interestArea, session.id);
+}
+
+export async function markRoadmapProblemSolved(
+  session: UserSession,
+  slugOrId: string,
+  weekNumber?: number,
+): Promise<RoadmapProgress> {
+  const storageKey = getLocalRoadmapStorageKey(session.id || session.preferences.interestArea);
+  const savedState = readStorage<Record<string, boolean>>(storageKey, {});
+  savedState[slugOrId] = true;
+  writeStorage(storageKey, savedState);
+
+  if (session.source === 'remote' && session.token && weekNumber) {
+    try {
+      return await requestJson<RoadmapProgress>('/roadmap/problem', {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${session.token}` },
+        body: JSON.stringify({ week: weekNumber, problemId: slugOrId, solved: true }),
+      });
+    } catch (error) {
+      console.warn('Roadmap remote solve mark failed, local state saved.', error);
+    }
+  }
+
+  return buildLocalRoadmapProgress(session.preferences.interestArea, session.id);
+}
+
+export async function getRoadmapSuggestions(session: UserSession): Promise<string[]> {
+  try {
+    const payload = await requestJson<{ suggestions: string[] }>('/roadmap/suggestions', {
+      method: 'GET',
+      headers: { Authorization: `Bearer ${session.token}` },
+    });
+    return payload.suggestions ?? [];
+  } catch (error) {
+    console.warn('Roadmap suggestions failed.', error);
+    return ['Focus on the next unsolved problem in your current week.'];
+  }
 }
 
 export async function recordGameEvent(session: UserSession, event: DsaGameEvent): Promise<UserSession> {
@@ -972,8 +1429,7 @@ export async function recordGameEvent(session: UserSession, event: DsaGameEvent)
   const averageSpeedSeconds = attempts.length
     ? attempts.reduce((total, item) => total + item.durationSeconds, 0) / attempts.length
     : 0;
-  const xpGain = Math.round(event.accuracy * (completed ? 2 : 0.8));
-  const xp = session.analytics.xp + xpGain;
+  const xp = session.analytics.xp;
   const solvedCount = session.analytics.solvedCount + (completed ? 1 : 0);
   const streak = completed ? session.analytics.streak + 1 : session.analytics.streak;
   const currentScore = event.accuracy;
@@ -1005,6 +1461,312 @@ export async function recordGameEvent(session: UserSession, event: DsaGameEvent)
       achievements,
     },
   });
+}
+
+function getTodayDateString(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export async function claimDailyLoginXP(session: UserSession): Promise<{ session: UserSession; award?: XPAwardResponse }> {
+  if (session.source === 'remote' && session.token) {
+    try {
+      const result = await requestJson<any>('/xp/claim-login', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.token}` },
+      });
+      const nextXP = result.totalXP ?? result.newXP ?? session.analytics.xp;
+      const nextLevel = result.currentLevel ?? result.newLevel ?? session.analytics.level ?? 1;
+      const progressDetails = result.progress || result.xpProgress || calculateXPProgress(nextXP);
+
+      if (result.awarded) {
+        session.analytics.xp = nextXP;
+        session.analytics.level = nextLevel;
+        if (result.streak) {
+          session.analytics.streak = result.streak.currentStreak;
+          session.streak = result.streak;
+        }
+        session.xpProgress = progressDetails;
+        persistSession(session);
+      }
+      return {
+        session,
+        award: {
+          ...result,
+          newXP: nextXP,
+          newLevel: nextLevel,
+          xpProgress: progressDetails,
+        },
+      };
+    } catch (error) {
+      console.warn('Remote XP claim-login failed, checking local streak fallback.', error);
+    }
+  }
+
+  // Local fallback
+  const streakKey = `devpath.streak.${session.id}`;
+  const streakData = readStorage<{
+    currentStreak: number;
+    longestStreak: number;
+    lastLoginDate: string | null;
+    claimedMilestones: number[];
+  }>(streakKey, {
+    currentStreak: 0,
+    longestStreak: 0,
+    lastLoginDate: null,
+    claimedMilestones: [],
+  });
+
+  const today = getTodayDateString();
+  if (streakData.lastLoginDate === today) {
+    return {
+      session,
+      award: {
+        awarded: false,
+        xpAwarded: 0,
+        newXP: session.analytics.xp,
+        oldLevel: calculateLevelFromXP(session.analytics.xp),
+        newLevel: calculateLevelFromXP(session.analytics.xp),
+        levelUp: false,
+        levelsGained: 0,
+        xpProgress: calculateXPProgress(session.analytics.xp),
+        streak: streakData,
+        message: 'Daily login XP already claimed for today.',
+      },
+    };
+  }
+
+  let nextStreak = 1;
+  if (streakData.lastLoginDate) {
+    const lastDate = new Date(streakData.lastLoginDate);
+    const currentDate = new Date(today);
+    const diffDays = Math.round((currentDate.getTime() - lastDate.getTime()) / (1000 * 60 * 60 * 24));
+    if (diffDays === 1) {
+      nextStreak = streakData.currentStreak + 1;
+    }
+  }
+
+  const isMilestone = nextStreak % 7 === 0 && !streakData.claimedMilestones.includes(nextStreak);
+  const xpGain = XP_CONFIG.DAILY_LOGIN + (isMilestone ? XP_CONFIG.STREAK_7_DAYS : 0);
+
+  streakData.currentStreak = nextStreak;
+  streakData.longestStreak = Math.max(streakData.longestStreak, nextStreak);
+  streakData.lastLoginDate = today;
+  if (isMilestone) {
+    streakData.claimedMilestones.push(nextStreak);
+  }
+  writeStorage(streakKey, streakData);
+
+  const oldXP = session.analytics.xp;
+  const oldLevel = calculateLevelFromXP(oldXP);
+  const newXP = oldXP + xpGain;
+  const newLevel = calculateLevelFromXP(newXP);
+  const xpProgress = calculateXPProgress(newXP);
+
+  session.analytics.xp = newXP;
+  session.analytics.streak = nextStreak;
+  session.analytics.level = newLevel;
+  session.xpProgress = xpProgress;
+  session.streak = streakData;
+  persistSession(session);
+
+  return {
+    session,
+    award: {
+      awarded: true,
+      xpAwarded: xpGain,
+      newXP,
+      oldLevel,
+      newLevel,
+      levelUp: newLevel > oldLevel,
+      levelsGained: Math.max(0, newLevel - oldLevel),
+      xpProgress,
+      streak: streakData,
+      streakMilestoneReached: isMilestone,
+      message: isMilestone ? 'Claimed daily login XP + 7-Day Streak milestone bonus!' : 'Claimed daily login XP.',
+    },
+  };
+}
+
+export async function recordProblemSolveXP(
+  session: UserSession,
+  problem: { slug: string; title?: string; isDaily?: boolean },
+): Promise<{ session: UserSession; award?: XPAwardResponse }> {
+  if (session.source === 'remote' && session.token) {
+    try {
+      const endpoint = problem.isDaily ? '/xp/solve-daily' : '/xp/solve-problem';
+      const result = await requestJson<any>(endpoint, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${session.token}` },
+        body: JSON.stringify({ slug: problem.slug, title: problem.title }),
+      });
+      const nextXP = result.totalXP ?? result.newXP ?? session.analytics.xp;
+      const nextLevel = result.currentLevel ?? result.newLevel ?? session.analytics.level ?? 1;
+      const progressDetails = result.progress || result.xpProgress || calculateXPProgress(nextXP);
+
+      if (result.awarded) {
+        session.analytics.xp = nextXP;
+        session.analytics.level = nextLevel;
+        session.xpProgress = progressDetails;
+        persistSession(session);
+      }
+      return {
+        session,
+        award: {
+          ...result,
+          newXP: nextXP,
+          newLevel: nextLevel,
+          xpProgress: progressDetails,
+        },
+      };
+    } catch (error) {
+      console.warn('Remote XP solve record failed, falling back to local.', error);
+    }
+  }
+
+  // Local fallback
+  const today = getTodayDateString();
+  const solveKey = `devpath.solves_xp.${session.id}`;
+  const solves = readStorage<string[]>(solveKey, []);
+  const sourceId = problem.isDaily ? `daily_${today}_${problem.slug}` : `problem_${problem.slug}`;
+
+  if (solves.includes(sourceId)) {
+    return {
+      session,
+      award: {
+        awarded: false,
+        xpAwarded: 0,
+        newXP: session.analytics.xp,
+        oldLevel: calculateLevelFromXP(session.analytics.xp),
+        newLevel: calculateLevelFromXP(session.analytics.xp),
+        levelUp: false,
+        levelsGained: 0,
+        xpProgress: calculateXPProgress(session.analytics.xp),
+        message: 'Problem solve XP already claimed.',
+      },
+    };
+  }
+
+  solves.push(sourceId);
+  writeStorage(solveKey, solves);
+
+  const xpGain = problem.isDaily ? XP_CONFIG.DAILY_LEETCODE : XP_CONFIG.REGULAR_PROBLEM;
+  const oldXP = session.analytics.xp;
+  const oldLevel = calculateLevelFromXP(oldXP);
+  const newXP = oldXP + xpGain;
+  const newLevel = calculateLevelFromXP(newXP);
+  const xpProgress = calculateXPProgress(newXP);
+
+  session.analytics.xp = newXP;
+  session.analytics.level = newLevel;
+  session.xpProgress = xpProgress;
+  persistSession(session);
+
+  return {
+    session,
+    award: {
+      awarded: true,
+      xpAwarded: xpGain,
+      newXP,
+      oldLevel,
+      newLevel,
+      levelUp: newLevel > oldLevel,
+      levelsGained: Math.max(0, newLevel - oldLevel),
+      xpProgress,
+      message: `Earned +${xpGain} XP for solving ${problem.title || problem.slug}!`,
+    },
+  };
+}
+
+export async function fetchXPProfile(session: UserSession): Promise<XPProfileResponse | null> {
+  if (session.source === 'remote' && session.token) {
+    try {
+      const res = await requestJson<any>('/xp/profile', {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${session.token}` },
+      });
+      const currentXP = res.totalXP ?? res.currentXP ?? session.analytics.xp;
+      const level = res.level ?? res.currentLevel ?? calculateLevelFromXP(currentXP);
+      const xpProgress = res.progress || res.xpProgress || calculateXPProgress(currentXP);
+      return {
+        currentXP,
+        level,
+        xpProgress,
+        streak: res.streak || {
+          currentStreak: 0,
+          longestStreak: 0,
+          lastLoginDate: null,
+          claimedMilestones: [],
+        },
+      };
+    } catch (error) {
+      console.warn('fetchXPProfile failed, fallback to local.', error);
+    }
+  }
+
+  return {
+    currentXP: session.analytics.xp,
+    level: calculateLevelFromXP(session.analytics.xp),
+    xpProgress: session.xpProgress || calculateXPProgress(session.analytics.xp),
+    streak: session.streak || {
+      currentStreak: session.analytics.streak || 0,
+      longestStreak: session.analytics.streak || 0,
+      lastLoginDate: null,
+      claimedMilestones: [],
+    },
+  };
+}
+
+export async function fetchXPHistory(
+  session: UserSession,
+  limit = 20,
+  skip = 0,
+): Promise<XPHistoryResponse | null> {
+  if (session.source === 'remote' && session.token) {
+    try {
+      const res = await requestJson<any>(`/xp/history?limit=${limit}&skip=${skip}`, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${session.token}` },
+      });
+      const txs = (res.transactions || []).map((tx: any) => ({
+        _id: tx._id,
+        source: tx.source,
+        sourceId: tx.sourceId,
+        amount: tx.amount,
+        xpAwarded: tx.xpAwarded ?? tx.amount ?? 0,
+        totalXPAfter: tx.totalXPAfter,
+        resultingXP: tx.resultingXP ?? tx.totalXPAfter ?? 0,
+        metadata: tx.metadata,
+        createdAt: tx.createdAt,
+      }));
+      return {
+        transactions: txs,
+        total: res.total ?? txs.length,
+        limit,
+        skip,
+      };
+    } catch (error) {
+      console.warn('fetchXPHistory failed, fallback to local.', error);
+    }
+  }
+
+  const transactions: XPTransactionRecord[] = (session.analytics.attempts || [])
+    .filter((a) => a.completed)
+    .map((a, idx) => ({
+      _id: a.id || `tx-local-${idx}`,
+      source: 'REGULAR_PROBLEM',
+      sourceId: `problem_${a.slug}`,
+      xpAwarded: XP_CONFIG.REGULAR_PROBLEM,
+      resultingXP: (idx + 1) * XP_CONFIG.REGULAR_PROBLEM,
+      metadata: { slug: a.slug, title: a.title },
+      createdAt: a.createdAt || new Date().toISOString(),
+    }));
+
+  return {
+    transactions: transactions.slice(skip, skip + limit),
+    total: transactions.length,
+    limit,
+    skip,
+  };
 }
 
 export function getDashboardData(session: UserSession): DashboardData {

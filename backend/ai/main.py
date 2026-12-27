@@ -1,5 +1,6 @@
 """
 Main FastAPI Application for DevPath AI Microservice.
+Uses Google Gemini API instead of local GPU models.
 """
 
 import logging
@@ -27,42 +28,41 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """
     Lifecycle manager.
-    Loads models into GPU on startup, frees them on shutdown.
+    Initializes Gemini API client on startup.
     """
     logger.info("--- DevPath AI Microservice Starting ---")
     
     # 1. Create required directories
     ensure_dirs()
     
-    # 2. Initialize persistent storage
+    # 2. Initialize vector store
     try:
         vectorstore_service.initialize()
     except Exception as e:
         logger.error(f"Failed to initialize VectorStore: {e}")
-        # Non-fatal, we can run without it for now
         
-    # 3. Load ML models into VRAM
+    # 3. Initialize Gemini API client
     try:
-        embedding_service.load()
         llm_service.load()
+        embedding_service.load()
     except Exception as e:
-        logger.error(f"Critical error loading ML models: {e}")
+        logger.error(f"Critical error initializing Gemini: {e}")
         raise e
         
-    logger.info("--- Initialization Complete ---")
+    logger.info("--- Initialization Complete (Gemini API) ---")
     yield
     
-    # Shutdown sequence
+    # Shutdown
     logger.info("--- Shutting Down ---")
     llm_service.unload()
     embedding_service.unload()
-    logger.info("--- GPU Memory Freed ---")
+    logger.info("--- Cleanup Done ---")
 
 
 app = FastAPI(
     title="DevPath AI Intelligence",
-    description="Local GPU-accelerated microservice for DevPath resume and career intelligence.",
-    version="1.0.0",
+    description="Gemini-powered microservice for DevPath resume and career intelligence.",
+    version="2.0.0",
     lifespan=lifespan,
 )
 

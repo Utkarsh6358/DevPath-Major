@@ -14,9 +14,11 @@ export interface DsaGameEvent {
   placedBlocks: number;
   totalBlocks: number;
   durationSeconds: number;
+  isDaily?: boolean;
 }
 
 export interface DsaGameOptions {
+  initialSlug?: string;
   onAnalyticsEvent?: (event: DsaGameEvent) => void;
 }
 
@@ -96,6 +98,7 @@ export default class DsaGame {
   private currentSlug = '';
   private currentTitle = '';
   private currentDifficulty = 'Easy';
+  private isDailyProblem = false;
   private problemStartedAt = Date.now();
   private scrambleSortable: Sortable | null = null;
   private codingSortable: Sortable | null = null;
@@ -305,14 +308,11 @@ export default class DsaGame {
 
   private async init() {
     this.attachEvents();
-    await this.fetchSheetData();
-
-    if (this.disposed) {
-      return;
-    }
-
-    const firstSlug = this.problemList.length ? this.problemList[0].slug : 'two-sum';
+    const firstSlug = this.options.initialSlug || 'two-sum';
     void this.loadProblem(firstSlug);
+
+    // Fetch sheet data in background to populate search & chips without delaying puzzle
+    void this.fetchSheetData();
   }
 
   private async fetchSheetData() {
@@ -409,73 +409,51 @@ export default class DsaGame {
     this.searchResults.style.display = 'block';
   }
 
-  private async loadProblem(slug: string) {
+  public async loadProblem(slug: string, isDaily = false) {
     this.currentSlug = slug;
+    this.isDailyProblem = isDaily;
     this.problemStartedAt = Date.now();
-    this.problemPanel.innerHTML =
-      '<div class="loading-indicator"><span class="spinner"></span> Loading problem and code snippet...</div>';
-
-    const sheetEntry = this.problemList.find((problem) => problem.slug === slug);
-
-    try {
-      const data = await LeetCodeService.fetchProblem(slug);
-      if (this.disposed) {
-        return;
-      }
-
-      this.currentTitle = data.questionTitle || sheetEntry?.title || slug;
-      this.currentDifficulty = data.difficulty || sheetEntry?.difficulty || 'Easy';
-      this.renderProblemPanel(data);
-
-      let javaCode = sheetEntry?.solution?.trim() || '';
-      if (!javaCode) {
-        try {
-          const rawSolution = await LeetCodeService.fetchSolution(slug);
-          if (this.disposed) {
-            return;
-          }
-
-          javaCode = CodeParser.extractJava(rawSolution);
-        } catch (error) {
-          console.warn('Solution fetch failed, trying code snippets', error);
-        }
-      }
-
-      if (!javaCode && data.codeSnippets) {
-        const javaSnippet = data.codeSnippets.find((snippet) => snippet.langSlug === 'java');
-        if (javaSnippet) {
-          javaCode = javaSnippet.code;
-        }
-      }
-
-      if (!javaCode) {
-        javaCode = '// No Java code available for this problem\nreturn null;';
-      }
-
-      const blocks = CodeParser.parseToGroupedBlocks(javaCode);
-      this.currentBlocks = blocks;
-      this.correctOrderIds = blocks.map((block) => block.id);
-
-      this.renderScrambleBox(this.shuffle([...blocks]));
-      this.codingList.innerHTML = '';
-      this.initSortable();
-      this.updateEmptyState();
-      this.updateUI(this.calcPercentage());
-      this.testFeedback.innerHTML =
-        '<i class="far fa-hand-pointer"></i> Drag blocks from scramble box into coding area';
-      this.emitAnalyticsEvent('problem_loaded', 0);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      console.error('loadProblem error:', error);
-      this.problemPanel.innerHTML = `
-        <div class="problem-title">Error</div>
-        <div class="problem-desc">Could not load problem: ${this.escapeHtml(message)}. Loading fallback...</div>
-      `;
-
-      if (slug !== 'two-sum') {
-        void this.loadProblem('two-sum');
-      }
+    if (this.searchInput) {
+      this.searchInput.value = slug.replace(/-/g, ' ');
     }
+
+    // 1. Instant render: load local problem & working solution blocks immediately
+    const fallbackProblem = LeetCodeService.getFallback(slug);
+    const fallbackSolution = LeetCodeService.getFallbackSolution(slug);
+
+    this.currentTitle = fallbackProblem.questionTitle;
+    this.currentDifficulty = fallbackProblem.difficulty;
+    this.renderProblemPanel(fallbackProblem);
+
+    let javaCode = fallbackSolution;
+    const sheetEntry = this.problemList.find((problem) => problem.slug === slug);
+    if (sheetEntry?.solution?.trim()) {
+      javaCode = sheetEntry.solution.trim();
+    }
+
+    const blocks = CodeParser.parseToGroupedBlocks(javaCode);
+    this.currentBlocks = blocks;
+    this.correctOrderIds = blocks.map((block) => block.id);
+
+    this.renderScrambleBox(this.shuffle([...blocks]));
+    this.codingList.innerHTML = '';
+    this.initSortable();
+    this.updateEmptyState();
+    this.updateUI(this.calcPercentage());
+    this.testFeedback.innerHTML =
+      '<i class="far fa-hand-pointer"></i> Drag blocks from scramble box into coding area';
+    this.emitAnalyticsEvent('problem_loaded', 0);
+
+    // 2. Background enrichment: fetch online description if available without blocking
+    void LeetCodeService.fetchProblem(slug)
+      .then((data) => {
+        if (!this.disposed && data && data.questionTitle && data.question) {
+          this.renderProblemPanel(data);
+        }
+      })
+      .catch(() => {
+        // Fallback already rendered seamlessly
+      });
   }
 
   private renderProblemPanel(data: ProblemDetails) {
@@ -654,7 +632,6 @@ export default class DsaGame {
 
     this.checkOrder();
     const percent = this.calcPercentage();
-    this.emitAnalyticsEvent('test_run', percent);
 
     if (percent === 100) {
       this.testFeedback.innerHTML =
@@ -663,6 +640,7 @@ export default class DsaGame {
       this.emitAnalyticsEvent('problem_solved', percent);
       this.showModal(percent);
     } else {
+      this.emitAnalyticsEvent('test_run', percent);
       this.testFeedback.innerHTML = `<span class="fail"><i class="fas fa-circle-exclamation"></i> ${percent}% correct - keep arranging!</span>`;
     }
   }
@@ -695,6 +673,7 @@ export default class DsaGame {
       placedBlocks: this.codingList?.children.length ?? 0,
       totalBlocks: this.correctOrderIds.length,
       durationSeconds: Math.max(1, Math.round((Date.now() - this.problemStartedAt) / 1000)),
+      isDaily: this.isDailyProblem,
     });
   }
 
@@ -735,12 +714,12 @@ export default class DsaGame {
       try {
         const slug = await LeetCodeService.fetchDailySlug();
         if (!this.disposed) {
-          void this.loadProblem(slug);
+          void this.loadProblem(slug, true);
         }
       } catch (error) {
         console.warn('Daily problem fetch failed, falling back to Two Sum', error);
         if (!this.disposed) {
-          void this.loadProblem('two-sum');
+          void this.loadProblem('two-sum', true);
         }
       }
     });

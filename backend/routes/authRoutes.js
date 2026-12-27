@@ -7,7 +7,8 @@ import {
     forgotPassword,
     resetPassword,
     getProfile,
-    updateProfile
+    updateProfile,
+    deleteAccount
 } from '../controllers/authController.js';
 
 const router = express.Router();
@@ -19,5 +20,7 @@ router.post('/forgot-password', forgotPassword);
 router.post('/reset-password', resetPassword);
 router.get('/profile', protect, getProfile);
 router.put('/profile', protect, updateProfile);
+router.delete('/profile', protect, deleteAccount);
+router.delete('/me', protect, deleteAccount);
 
 export default router;

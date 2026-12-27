@@ -10,6 +10,9 @@ import aiRoutes from './routes/aiRoutes.js';
 import problemRoutes from './routes/problemRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import aiProxyRoutes from './routes/aiProxyRoutes.js';
+import roadmapRoutes from './routes/roadmapRoutes.js';
+import xpRoutes from './routes/xpRoutes.js';
+import aptitudeRoutes from './routes/aptitudeRoutes.js';
 import { initBattleSocket } from './sockets/battleSocket.js';
 
 dotenv.config();
@@ -34,6 +37,9 @@ app.use('/api/v1/ai', aiRoutes);
 app.use('/api/v1/problems', problemRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/ai-proxy', aiProxyRoutes);
+app.use('/api/v1/roadmap', roadmapRoutes);
+app.use('/api/v1/xp', xpRoutes);
+app.use('/api/v1/aptitude', aptitudeRoutes);
 
 // Health check
 app.get('/health', (req, res) => {
